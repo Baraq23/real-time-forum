@@ -1,5 +1,6 @@
 module forum
 
+<<<<<<< HEAD
 go 1.23.0
 
 toolchain go1.23.7
@@ -9,3 +10,8 @@ require (
 	github.com/mattn/go-sqlite3 v1.14.24
 	golang.org/x/crypto v0.35.0
 )
+=======
+go 1.18
+
+require github.com/mattn/go-sqlite3 v1.14.24
+>>>>>>> a96170b (initialize the go server)
