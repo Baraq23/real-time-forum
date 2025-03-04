@@ -1,6 +1,7 @@
 module forum
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 go 1.23.0
 
 toolchain go1.23.7
@@ -12,6 +13,9 @@ require (
 )
 =======
 go 1.18
+=======
+go 1.22.1
+>>>>>>> 2f6bbbd (refactoring module)
 
 require github.com/mattn/go-sqlite3 v1.14.24
 >>>>>>> a96170b (initialize the go server)
