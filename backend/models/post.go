@@ -1,5 +1,6 @@
 package models
 
+<<<<<<< HEAD
 import "time"
 
 type Post struct {
@@ -12,3 +13,12 @@ type Post struct {
 	CreatedAt   time.Time `json:"created_at" gorm:"autoCreateTime"`
 	UpdatedAt   time.Time `json:"updated_at" gorm:"autoUpdateTime"`
 }
+=======
+type Post struct {
+    ID       int    `json:"id"`
+    Title    string `json:"title"`
+    Content  string `json:"content"`
+    UserID   int    `json:"user_id"`
+    CategoryID int    `json:"category_id"`
+}
+>>>>>>> 887cfac (models to backend(fs))

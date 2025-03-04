@@ -1,5 +1,6 @@
 package models
 
+<<<<<<< HEAD
 import "time"
 
 type User struct {
@@ -10,3 +11,11 @@ type User struct {
 	CreatedAt time.Time `json:"created_at" gorm:"autoCreateTime"`
     UpdatedAt time.Time `json:"updated_at" gorm:"autoUpdateTime"`
 }
+=======
+type User struct {
+    ID       int    `json:"id"`
+    Username string `json:"username"`
+    Email    string `json:"email"`
+    Password string `json:"password"`
+}
+>>>>>>> 887cfac (models to backend(fs))
