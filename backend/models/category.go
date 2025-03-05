@@ -2,6 +2,7 @@ package models
 
 type Category struct {
 <<<<<<< HEAD
+<<<<<<< HEAD
 	ID   int    `json:"id" gorm:"primaryKey"`
 	Name string `json:"name" validate:"required" gorm:"unique;not null"`
 }
@@ -10,3 +11,8 @@ type Category struct {
     Name     string `json:"name"`
 }
 >>>>>>> 887cfac (models to backend(fs))
+=======
+    ID       int    `json:"id" validate:"required"`
+    Name     string `json:"name" validate:"required,min=3,max=32"`
+}
+>>>>>>> b814b17 (Update backend/models/category.go)
