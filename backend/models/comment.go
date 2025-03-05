@@ -13,9 +13,17 @@ type Comment struct {
 }
 =======
 type Comment struct {
+<<<<<<< HEAD
     ID       int    `json:"id"`
     Content  string `json:"content"`
     PostID   int    `json:"post_id"`
     UserID   int    `json:"user_id"`
 }
 >>>>>>> 887cfac (models to backend(fs))
+=======
+    ID       int    `json:"id" validate:"required"`
+    Content  string `json:"content" validate:"required,min=3,max=1024"`
+    PostID   int    `json:"post_id" validate:"required"`
+    UserID   int    `json:"user_id" validate:"required"`
+}
+>>>>>>> 367ed82 (Update backend/models/comment.go)
