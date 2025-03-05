@@ -13,9 +13,17 @@ type User struct {
 }
 =======
 type User struct {
+<<<<<<< HEAD
     ID       int    `json:"id"`
     Username string `json:"username"`
     Email    string `json:"email"`
     Password string `json:"password"`
 }
 >>>>>>> 887cfac (models to backend(fs))
+=======
+    ID       int    `json:"id" validate:"required"`
+    Username string `json:"username" validate:"required,min=3,max=32"`
+    Email    string `json:"email" validate:"required,email"`
+    Password string `json:"password" validate:"required,min=8,max=128"`
+}
+>>>>>>> a887e0f (Update backend/models/user.go)
