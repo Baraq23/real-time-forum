@@ -15,6 +15,7 @@ type Post struct {
 }
 =======
 type Post struct {
+<<<<<<< HEAD
     ID       int    `json:"id"`
     Title    string `json:"title"`
     Content  string `json:"content"`
@@ -22,3 +23,11 @@ type Post struct {
     CategoryID int    `json:"category_id"`
 }
 >>>>>>> 887cfac (models to backend(fs))
+=======
+    ID          int    `json:"id" validate:"required"`
+    Title       string `json:"title" validate:"required,min=3,max=128"`
+    Content     string `json:"content" validate:"required,min=3,max=1024"`
+    UserID      int    `json:"user_id" validate:"required"`
+    CategoryID  int    `json:"category_id" validate:"required"`
+}
+>>>>>>> 7da9124 (Update backend/models/post.go)
