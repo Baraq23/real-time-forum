@@ -3,6 +3,7 @@ package models
 type Category struct {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 	ID   int    `json:"id" gorm:"primaryKey"`
 	Name string `json:"name" validate:"required" gorm:"unique;not null"`
 }
@@ -16,3 +17,8 @@ type Category struct {
     Name     string `json:"name" validate:"required,min=3,max=32"`
 }
 >>>>>>> b814b17 (Update backend/models/category.go)
+=======
+	ID   int    `json:"id" gorm:"primaryKey"`
+	Name string `json:"name" validate:"required" gorm:"unique;not null"`
+}
+>>>>>>> 04e48a3 (update on category)
