@@ -2,12 +2,16 @@ package models
 
 type Like struct {
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 2e5b524 (modified:   backend/models/like.go)
 	ID        int  `json:"id" gorm:"primaryKey"`
 	UserID    int  `json:"user_id" validate:"required" gorm:"not null"`
 	PostID    int  `json:"post_id,omitempty" gorm:"not null"`
 	CommentID *int `json:"comment_id,omitempty"` // Allows NULL for post likes
 	IsLike    bool `json:"is_like" validate:"required" gorm:"not null"`
 }
+<<<<<<< HEAD
 =======
     ID       int    `json:"id" validate:"required"`
     UserID   int    `json:"user_id" validate:"required"`
@@ -16,3 +20,5 @@ type Like struct {
     IsLike   bool   `json:"is_like" validate:"required"`
 }
 >>>>>>> 900f37a (Add backend/models/like.go)
+=======
+>>>>>>> 2e5b524 (modified:   backend/models/like.go)
