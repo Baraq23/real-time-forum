@@ -18,10 +18,16 @@ func InitDB(dbPath string) error {
 		return fmt.Errorf("error opening database: %v", err)
 	}
 
+<<<<<<< HEAD
 	// Test the connection
 	err = DB.Ping()
 	if err != nil {
 		return fmt.Errorf("error connecting to the database: %v", err)
+=======
+	// Apply schema from schema.sql file
+	if err := applySchemaFromFile("schema.sql"); err != nil {
+		return fmt.Errorf("failed to apply schema: %w", err)
+>>>>>>> 8581c98 (add:makefile dockerfile and mv schema to root)
 	}
 
 	// Create tables if they don't exist
