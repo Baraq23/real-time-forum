@@ -420,3 +420,16 @@ func ToggleLike(userID, postID, commentID int64, isLike bool) error {
 	return tx.Commit()
 >>>>>>> c089525 (feat(sqlite): Implement database queries for users, posts, comments, and likes)
 }
+func GetUserByID(db *sql.DB, userID int) (*models.User, error) {
+	var user models.User
+
+	query := `SELECT id, username, email, password_hash, created_at, updated_at FROM users WHERE id = ?`
+	err := db.QueryRow(query, userID).Scan(
+		&user.ID, &user.Username, &user.Email, &user.PasswordHash, &user.CreatedAt, &user.UpdatedAt,
+	)
+	if err != nil {
+		return nil, err
+	}
+
+	return &user, nil
+}
