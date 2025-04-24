@@ -3,6 +3,7 @@ package models
 type Like struct {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 2e5b524 (modified:   backend/models/like.go)
 	ID        int  `json:"id" gorm:"primaryKey"`
@@ -22,3 +23,11 @@ type Like struct {
 >>>>>>> 900f37a (Add backend/models/like.go)
 =======
 >>>>>>> 2e5b524 (modified:   backend/models/like.go)
+=======
+	ID        int  `json:"id" gorm:"primaryKey"`
+	UserID    int  `json:"user_id" validate:"required" gorm:"not null"`
+	PostID    *int  `json:"post_id,omitempty"`
+	CommentID *int `json:"comment_id,omitempty"` // Allows NULL for post likes
+	IsLike    bool `json:"is_like" validate:"required" gorm:"not null"`
+}
+>>>>>>> 6b85c40 (backend connection)

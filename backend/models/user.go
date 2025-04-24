@@ -1,12 +1,16 @@
 package models
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 6b85c40 (backend connection)
 import "time"
 
 type User struct {
 	ID           int       `json:"id" gorm:"primaryKey"`
 	Username     string    `json:"username" gorm:"unique;not null"`
 	Email        string    `json:"email" gorm:"unique;not null"`
+<<<<<<< HEAD
 	PasswordHash string    `json:"-" gorm:"not null"`
 	AvatarURL    string    `json:"avatar_url" gorm:"default:'/static/default-avatar.png'"` // ✅ New field
 	CreatedAt    time.Time `json:"created_at" gorm:"autoCreateTime"`
@@ -28,3 +32,9 @@ type User struct {
     Password string `json:"password" validate:"required,min=8,max=128"`
 }
 >>>>>>> a887e0f (Update backend/models/user.go)
+=======
+	PasswordHash string    `json:"-" gorm:"not null"` // ✅ Ensure this field exists
+	CreatedAt    time.Time `json:"created_at" gorm:"autoCreateTime"`
+	UpdatedAt    time.Time `json:"updated_at" gorm:"autoUpdateTime"`
+}
+>>>>>>> 6b85c40 (backend connection)

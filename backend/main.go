@@ -2,6 +2,9 @@ package main
 
 import (
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 6b85c40 (backend connection)
 	"fmt"
 	"log"
 	"net/http"
@@ -12,6 +15,7 @@ import (
 	"forum/middleware"
 	"forum/routes"
 	"forum/sqlite"
+<<<<<<< HEAD
 =======
 	"log"
 	"forum/sqlite"
@@ -27,6 +31,12 @@ func main() {
 =======
 	// Validate CLI args
 >>>>>>> 57718de (serve static files securely)
+=======
+)
+
+func main() {
+	// Initialize the database
+>>>>>>> 6b85c40 (backend connection)
 	if len(os.Args) > 2 {
 		fmt.Println("Usage:\n\n$ go run .\n\nor\n\n$ go run . 'port no'\n\nwhere port no; is a four digit integer greater than 1023 and not equal to 3306/3389")
 		return
@@ -40,14 +50,18 @@ func main() {
 		}
 		port = ":" + os.Args[1]
 	}
+<<<<<<< HEAD
 
 	// Initialize the database
+=======
+>>>>>>> 6b85c40 (backend connection)
 	err := sqlite.InitializeDatabase("forum.db")
 	if err != nil {
 		log.Fatalf("Failed to initialize database: %v", err)
 	}
 	defer sqlite.CloseDatabase()
 
+<<<<<<< HEAD
 	// Serve static files securely (prevent directory listing)
 	// fs := http.FileServer(http.Dir("./static"))
 	// http.Handle("/static/", http.StripPrefix("/static/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -68,6 +82,16 @@ func main() {
 	go scheduleDailyCleanup()
 
 	// Start server
+=======
+	// Setup routes
+	mux := routes.SetupRoutes(sqlite.DB)
+	handler := middleware.CORS(mux)
+	// Start a separate goroutine to run cleanup at midnight every day
+	go scheduleDailyCleanup()
+
+	// Start server
+
+>>>>>>> 6b85c40 (backend connection)
 	fmt.Printf("🚀 [%s] Server is running at http://localhost%s\n", time.Now().Format(time.RFC3339), port)
 	log.Fatal(http.ListenAndServe(port, handler))
 }
@@ -75,25 +99,44 @@ func main() {
 // scheduleDailyCleanup runs session cleanup at midnight every day
 func scheduleDailyCleanup() {
 	for {
+<<<<<<< HEAD
+=======
+		// Calculate the duration until next midnight
+>>>>>>> 6b85c40 (backend connection)
 		now := time.Now()
 		nextMidnight := time.Date(now.Year(), now.Month(), now.Day()+1, 0, 0, 0, 0, now.Location())
 		sleepDuration := time.Until(nextMidnight)
 
 		fmt.Println("🕛 Session cleanup scheduled for midnight...")
+<<<<<<< HEAD
 		for remaining := sleepDuration; remaining > 0; remaining -= time.Minute {
 			hours := int(remaining.Hours())
 			minutes := int(remaining.Minutes()) % 60
 			fmt.Printf("\r⏳ Time until cleanup: %02d h %02d min", hours, minutes)
+=======
+
+		// Start countdown in hours and minutes
+		for remaining := sleepDuration; remaining > 0; remaining -= time.Minute {
+			hours := int(remaining.Hours())
+			minutes := int(remaining.Minutes()) % 60
+			fmt.Printf("\r⏳ Time until cleanup: %02d h %02d min", hours, minutes) // Overwrites same line
+>>>>>>> 6b85c40 (backend connection)
 			time.Sleep(1 * time.Minute)
 		}
 
 		fmt.Println("\n🚀 Running session cleanup...")
+<<<<<<< HEAD
+=======
+
+		// Run session cleanup
+>>>>>>> 6b85c40 (backend connection)
 		if err := sqlite.CleanupSessions(sqlite.DB, 24); err != nil {
 			fmt.Printf("❌ [%s] Session cleanup failed: %v\n", time.Now().Format(time.RFC3339), err)
 		} else {
 			fmt.Println("✅ Expired sessions cleaned up successfully at midnight.")
 		}
 	}
+<<<<<<< HEAD
 =======
 	err := sqlite.InitDB("database.db")
 	if err != nil {
@@ -137,4 +180,6 @@ func scheduleDailyCleanup() {
 		fmt.Println("Comment:", comment)
 		fmt.Println("Category:", category)
 >>>>>>> 9243179 (application entrypoint)
+=======
+>>>>>>> 6b85c40 (backend connection)
 }

@@ -1,12 +1,18 @@
+<<<<<<< HEAD
 -- schema.sql: SQLite Database Schema
 
+=======
+>>>>>>> 6b85c40 (backend connection)
 -- Users Table
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT UNIQUE NOT NULL,
     email TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
+<<<<<<< HEAD
     avatar_url TEXT DEFAULT '',
+=======
+>>>>>>> 6b85c40 (backend connection)
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
@@ -29,14 +35,23 @@ CREATE TABLE IF NOT EXISTS posts (
     category_id INTEGER NOT NULL,
     title TEXT NOT NULL,
     content TEXT NOT NULL,
+<<<<<<< HEAD
     image_url TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+=======
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    trending_score INTEGER DEFAULT 0, -- Optional: Field to store trending score
+>>>>>>> 6b85c40 (backend connection)
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL
 );
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 6b85c40 (backend connection)
 -- Comments Table
 CREATE TABLE IF NOT EXISTS comments (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -61,6 +76,13 @@ CREATE TABLE IF NOT EXISTS likes (
     FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE
 );
 
+<<<<<<< HEAD
+=======
+-- Indexes for likes and comments for performance improvement
+CREATE INDEX IF NOT EXISTS idx_likes_post ON likes(post_id);
+CREATE INDEX IF NOT EXISTS idx_comments_post ON comments(post_id);
+
+>>>>>>> 6b85c40 (backend connection)
 -- Ensure the old trigger is removed before creating a new one
 DROP TRIGGER IF EXISTS update_user_timestamp;
 DROP TRIGGER IF EXISTS update_post_timestamp;
@@ -88,9 +110,13 @@ AFTER UPDATE ON comments
 FOR EACH ROW
 BEGIN
     UPDATE comments SET updated_at = CURRENT_TIMESTAMP WHERE id = OLD.id;
+<<<<<<< HEAD
 END;
 
 CREATE TABLE IF NOT EXISTS categories (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT UNIQUE NOT NULL
 );
+=======
+END;
+>>>>>>> 6b85c40 (backend connection)

@@ -26,21 +26,34 @@ func CreateComment(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Validate user session
+<<<<<<< HEAD
 	userID, ok := RequireAuth(db, w, r)
 	if !ok || userID == 0 {
+=======
+	userID, err := utils.GetUserIDFromSession(db, r)
+	if err != nil || userID == 0 {
+>>>>>>> 6b85c40 (backend connection)
 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
 
 	comment.UserID = userID
 
+<<<<<<< HEAD
 	comm, err := sqlite.CreateComment(db, comment.UserID, comment.PostID, comment.Content)
+=======
+	err = sqlite.CreateComment(db, comment.UserID, comment.PostID, comment.Content)
+>>>>>>> 6b85c40 (backend connection)
 	if err != nil {
 		utils.SendJSONError(w, "Failed to create comment", http.StatusInternalServerError)
 		return
 	}
 
+<<<<<<< HEAD
 	utils.SendJSONResponse(w, comm, http.StatusCreated)
+=======
+	utils.SendJSONResponse(w, comment, http.StatusCreated)
+>>>>>>> 6b85c40 (backend connection)
 }
 
 // GetComments fetches comments for a post

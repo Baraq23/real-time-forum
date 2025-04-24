@@ -1,6 +1,9 @@
 package models
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 6b85c40 (backend connection)
 import "time"
 
 type Comment struct {
@@ -11,6 +14,7 @@ type Comment struct {
 	CreatedAt time.Time `json:"created_at" gorm:"autoCreateTime"`
 	UpdatedAt time.Time `json:"updated_at" gorm:"autoUpdateTime"`
 }
+<<<<<<< HEAD
 =======
 type Comment struct {
 <<<<<<< HEAD
@@ -27,3 +31,5 @@ type Comment struct {
     UserID   int    `json:"user_id" validate:"required"`
 }
 >>>>>>> 367ed82 (Update backend/models/comment.go)
+=======
+>>>>>>> 6b85c40 (backend connection)

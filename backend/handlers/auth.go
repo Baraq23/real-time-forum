@@ -3,11 +3,15 @@ package handlers
 import (
 	"database/sql"
 	"encoding/json"
+<<<<<<< HEAD
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"path/filepath"
+=======
+	"net/http"
+>>>>>>> 6b85c40 (backend connection)
 	"time"
 
 	"forum/sqlite"
@@ -20,6 +24,7 @@ func RegisterUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+<<<<<<< HEAD
 	// Parse multipart form data (e.g., image + text)
 	err := r.ParseMultipartForm(5 << 20) // 5 MB max
 	if err != nil {
@@ -62,13 +67,34 @@ func RegisterUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 
 	// Hash password
 	hashedPassword, err := utils.HashPassword(password)
+=======
+	// Temporary struct for decoding JSON
+	var request struct {
+		Username string `json:"username"`
+		Email    string `json:"email"`
+		Password string `json:"password"`
+	}
+
+	err := json.NewDecoder(r.Body).Decode(&request)
+	if err != nil {
+		utils.SendJSONError(w, "Invalid request body", http.StatusBadRequest)
+		return
+	}
+
+	// Hash password
+	hashedPassword, err := utils.HashPassword(request.Password)
+>>>>>>> 6b85c40 (backend connection)
 	if err != nil {
 		utils.SendJSONError(w, "Error hashing password", http.StatusInternalServerError)
 		return
 	}
 
 	// Save user to DB
+<<<<<<< HEAD
 	err = sqlite.CreateUser(db, username, email, hashedPassword, avatarURL)
+=======
+	err = sqlite.CreateUser(db, request.Username, request.Email, hashedPassword)
+>>>>>>> 6b85c40 (backend connection)
 	if err != nil {
 		if sqlite.IsUniqueConstraintError(err) {
 			utils.SendJSONError(w, "Username or email already exists", http.StatusConflict)
@@ -97,10 +123,13 @@ func LoginUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Invalid credentials format", http.StatusBadRequest)
 		return
 	}
+<<<<<<< HEAD
 	if credentials.Password == "" {
 		utils.SendJSONError(w, "Password cannot be empty", http.StatusBadRequest)
 		return
 	}
+=======
+>>>>>>> 6b85c40 (backend connection)
 
 	// Get user from DB
 	user, err := sqlite.GetUserByEmail(db, credentials.Email)
@@ -112,7 +141,14 @@ func LoginUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 		utils.SendJSONError(w, "Database error", http.StatusInternalServerError)
 		return
 	}
+<<<<<<< HEAD
 
+=======
+	if credentials.Password == "" {
+		utils.SendJSONError(w, "Password cannot be empty", http.StatusBadRequest)
+		return
+	}
+>>>>>>> 6b85c40 (backend connection)
 	// Validate password
 	if !utils.CheckPasswordHash(credentials.Password, user.PasswordHash) {
 		utils.SendJSONError(w, "Invalid email or password", http.StatusUnauthorized)
@@ -184,6 +220,7 @@ func LogoutUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 
 	utils.SendJSONResponse(w, map[string]string{"message": "Logged out"}, http.StatusOK)
 }
+<<<<<<< HEAD
 
 func RequireAuth(db *sql.DB, w http.ResponseWriter, r *http.Request) (int, bool) {
 	userID, err := utils.GetUserIDFromSession(db, r)
@@ -193,3 +230,5 @@ func RequireAuth(db *sql.DB, w http.ResponseWriter, r *http.Request) (int, bool)
 	}
 	return userID, true
 }
+=======
+>>>>>>> 6b85c40 (backend connection)

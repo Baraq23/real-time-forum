@@ -4,10 +4,17 @@ import (
 	"database/sql"
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 	"errors"
 	"strings"
 >>>>>>> 3b14948 (fix;field for passwordHash in user, error in delete session in db during logout)
+=======
+	"errors"
+	"fmt"
+	"log"
+	"strings"
+>>>>>>> 6b85c40 (backend connection)
 	"time"
 
 	"forum/models"
@@ -19,6 +26,7 @@ import (
 func GetUserByUsername(db *sql.DB, username string) (models.User, error) {
 	var user models.User
 	err := db.QueryRow(`
+<<<<<<< HEAD
 		SELECT id, username, email, password_hash, avatar_url, created_at, updated_at
 		FROM users WHERE username = ?
 	`, username).Scan(
@@ -30,12 +38,17 @@ func GetUserByUsername(db *sql.DB, username string) (models.User, error) {
 		&user.CreatedAt,
 		&user.UpdatedAt,
 	)
+=======
+		SELECT id, username, email, password_hash, created_at FROM users WHERE username = ?
+	`, username).Scan(&user.ID, &user.Username, &user.Email, &user.PasswordHash, &user.CreatedAt)
+>>>>>>> 6b85c40 (backend connection)
 	if err != nil {
 		return models.User{}, err
 	}
 	return user, nil
 }
 
+<<<<<<< HEAD
 
 // CreateUser inserts a new user into the database
 func CreateUser(db *sql.DB, username, email, passwordHash, avatarURL string) error {
@@ -65,12 +78,41 @@ func CreatePost(db *sql.DB, userID, categoryID *int, title, content, imageURL st
 		&post.CreatedAt,
 	)
 	return post, err
+=======
+// CreateUser inserts a new user into the database
+func CreateUser(db *sql.DB, username, email, passwordHash string) error {
+	_, err := db.Exec(`
+		INSERT INTO users (username, email, password_hash)
+		VALUES (?, ?, ?)
+	`, username, email, passwordHash)
+	return err
+}
+
+// CreatePost inserts a new post
+func CreatePost(db *sql.DB, userID int, categoryID *int, title, content string) error {
+	result, err := db.Exec(`
+		INSERT INTO posts (user_id, category_id, title, content, created_at, updated_at)
+		VALUES (?, COALESCE(?, NULL), ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+	`, userID, categoryID, title, content)
+	if err != nil {
+		log.Println("❌ Error inserting post:", err)
+		return err
+	}
+
+	rowsAffected, _ := result.RowsAffected()
+	if rowsAffected == 0 {
+		log.Println("⚠️ No rows were inserted.")
+	}
+	fmt.Println("\n", result)
+	return nil
+>>>>>>> 6b85c40 (backend connection)
 }
 
 // GetPost retrieves a single post by ID
 func GetPost(db *sql.DB, postID int) (models.Post, error) {
 	var post models.Post
 	err := db.QueryRow(`
+<<<<<<< HEAD
         SELECT id, user_id, title, content, category_id, image_url, created_at, updated_at
         FROM posts WHERE id = ?
     `, postID).Scan(
@@ -84,6 +126,14 @@ func GetPost(db *sql.DB, postID int) (models.Post, error) {
 		&post.UpdatedAt,
 	)
 	return post, err
+=======
+        SELECT id, user_id, title, content FROM posts WHERE id = ?
+    `, postID).Scan(&post.ID, &post.UserID, &post.Title, &post.Content)
+	if err != nil {
+		return models.Post{}, err
+	}
+	return post, nil
+>>>>>>> 6b85c40 (backend connection)
 }
 
 // GetPosts retrieves posts with pagination
@@ -92,6 +142,7 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 	offset := (page - 1) * limit
 
 	rows, err := db.Query(`
+<<<<<<< HEAD
 		SELECT 
 			posts.id, 
 			posts.user_id, 
@@ -105,6 +156,10 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 		FROM posts
 		JOIN users ON posts.user_id = users.id
 		ORDER BY posts.created_at DESC
+=======
+		SELECT id, user_id, title, content, created_at FROM posts
+		ORDER BY created_at DESC
+>>>>>>> 6b85c40 (backend connection)
 		LIMIT ? OFFSET ?
 	`, limit, offset)
 	if err != nil {
@@ -114,6 +169,7 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 
 	for rows.Next() {
 		var post models.Post
+<<<<<<< HEAD
 		err := rows.Scan(
 			&post.ID,
 			&post.UserID,
@@ -126,13 +182,19 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 			&post.UpdatedAt,
 		)
 		if err != nil {
+=======
+		if err := rows.Scan(&post.ID, &post.UserID, &post.Title, &post.Content, &post.CreatedAt); err != nil {
+>>>>>>> 6b85c40 (backend connection)
 			return nil, err
 		}
 		posts = append(posts, post)
 	}
+<<<<<<< HEAD
 	if err := rows.Err(); err != nil {
 		return nil, err
 	}
+=======
+>>>>>>> 6b85c40 (backend connection)
 
 	return posts, nil
 }
@@ -205,6 +267,7 @@ func IsUniqueConstraintError(err error) bool {
 }
 
 // CreateComment inserts a new comment
+<<<<<<< HEAD
 func CreateComment(db *sql.DB, userID, postID int, content string) (models.Comment, error) {
 	var comment models.Comment
 	query := `
@@ -220,6 +283,14 @@ func CreateComment(db *sql.DB, userID, postID int, content string) (models.Comme
 		&comment.CreatedAt,
 	)
 	return comment, err
+=======
+func CreateComment(db *sql.DB, userID, postID int, content string) error {
+	_, err := db.Exec(`
+		INSERT INTO comments (user_id, post_id, content)
+		VALUES (?, ?, ?)
+	`, userID, postID, content)
+	return err
+>>>>>>> 6b85c40 (backend connection)
 }
 
 // GetPostComments retrieves comments for a specific post
@@ -256,6 +327,10 @@ func CreateCategory(db *sql.DB, name string) error {
 }
 
 // GetCategories retrieves all categories
+<<<<<<< HEAD
+=======
+// GetCategories retrieves all categories
+>>>>>>> 6b85c40 (backend connection)
 func GetCategories(db *sql.DB) ([]models.Category, error) {
 	rows, err := db.Query(`SELECT id, name FROM categories`)
 	if err != nil {
@@ -273,6 +348,47 @@ func GetCategories(db *sql.DB) ([]models.Category, error) {
 	}
 	return categories, nil
 }
+<<<<<<< HEAD
+=======
+// trending
+
+func FetchTrendingPosts(db *sql.DB) ([]models.Post, error) {
+	var posts []models.Post
+
+	query := `
+		SELECT p.id, p.title, p.content, COUNT(l.id) AS like_count, COUNT(c.id) AS comment_count
+		FROM posts p
+		LEFT JOIN likes l ON p.id = l.post_id
+		LEFT JOIN comments c ON p.id = c.post_id
+		WHERE p.created_at >= datetime('now', '-7 days')
+		GROUP BY p.id
+		ORDER BY (COUNT(l.id) + COUNT(c.id)) DESC
+		LIMIT 10;
+	`
+
+	rows, err := db.Query(query)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	for rows.Next() {
+		var post models.Post
+		if err := rows.Scan(&post.ID, &post.Title, &post.Content, &post.LikeCount, &post.CommentCount); err != nil {
+			return nil, err
+		}
+		posts = append(posts, post)
+	}
+
+	return posts, nil
+}
+
+// Define the Trend struct to match your database structure
+type Trend struct {
+	Tag   string `json:"tag"`
+	Posts int    `json:"posts"`
+}
+>>>>>>> 6b85c40 (backend connection)
 
 // UpdatePost updates an existing post's title and content
 func UpdatePost(db *sql.DB, postID int, title, content string) error {
@@ -296,6 +412,7 @@ func DeleteComment(db *sql.DB, commentID int) error {
 func GetUserByEmail(db *sql.DB, email string) (models.User, error) {
 	var user models.User
 	err := db.QueryRow(`
+<<<<<<< HEAD
 		SELECT id, username, email, password_hash, avatar_url, created_at, updated_at
 		FROM users
 		WHERE email = ?
@@ -308,6 +425,10 @@ func GetUserByEmail(db *sql.DB, email string) (models.User, error) {
 		&user.CreatedAt,
 		&user.UpdatedAt,
 	)
+=======
+		SELECT id, username, email, password_hash, created_at FROM users WHERE email = ?
+	`, email).Scan(&user.ID, &user.Username, &user.Email, &user.PasswordHash, &user.CreatedAt)
+>>>>>>> 6b85c40 (backend connection)
 	if err != nil {
 		return models.User{}, err
 	}
@@ -332,6 +453,7 @@ func DeleteSession(db *sql.DB, sessionID string) error {
 		DELETE FROM sessions WHERE id = ?
 	`, sessionID)
 	return err
+<<<<<<< HEAD
 =======
 	"errors"
 	"time"
@@ -498,6 +620,15 @@ func GetUserByID(db *sql.DB, userID int) (*models.User, error) {
 		&user.AvatarURL,
 		&user.CreatedAt,
 		&user.UpdatedAt,
+=======
+}
+func GetUserByID(db *sql.DB, userID int) (*models.User, error) {
+	var user models.User
+
+	query := `SELECT id, username, email, password_hash, created_at, updated_at FROM users WHERE id = ?`
+	err := db.QueryRow(query, userID).Scan(
+		&user.ID, &user.Username, &user.Email, &user.PasswordHash, &user.CreatedAt, &user.UpdatedAt,
+>>>>>>> 6b85c40 (backend connection)
 	)
 	if err != nil {
 		return nil, err

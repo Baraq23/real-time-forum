@@ -3,6 +3,7 @@ package handlers
 import (
 	"database/sql"
 	"encoding/json"
+<<<<<<< HEAD
 	"fmt"
 	"io"
 	"log"
@@ -11,6 +12,11 @@ import (
 	"path/filepath"
 	"strconv"
 	"time"
+=======
+	"log"
+	"net/http"
+	"strconv"
+>>>>>>> 6b85c40 (backend connection)
 
 	"forum/models"
 	"forum/sqlite"
@@ -24,6 +30,7 @@ func CreatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+<<<<<<< HEAD
 	// Parse multipart form
 	err := r.ParseMultipartForm(10 << 20) // 10 MB limit
 	if err != nil {
@@ -45,10 +52,29 @@ func CreatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	// Validate user session
 	userID, ok := RequireAuth(db, w, r)
 	if !ok || userID == 0 {
+=======
+	// Use a temporary struct for decoding JSON
+	var request struct {
+		Title      string `json:"title"`
+		Content    string `json:"content"`
+		CategoryID *int   `json:"category_id,omitempty"`
+	}
+
+	err := json.NewDecoder(r.Body).Decode(&request)
+	if err != nil {
+		http.Error(w, "Invalid post data", http.StatusBadRequest)
+		return
+	}
+
+	// Validate user session
+	userID, err := utils.GetUserIDFromSession(db, r)
+	if err != nil || userID == 0 {
+>>>>>>> 6b85c40 (backend connection)
 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
 
+<<<<<<< HEAD
 	// Handle optional image upload
 	var imageURL string
 	file, header, err := r.FormFile("image")
@@ -78,11 +104,21 @@ func CreatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	post, err := sqlite.CreatePost(db, &userID, categoryID, title, content, imageURL)
 	if err != nil {
 		log.Println("Error creating post:", err)
+=======
+	// Create post in database
+	err = sqlite.CreatePost(db, userID, request.CategoryID, request.Title, request.Content)
+	if err != nil {
+		log.Println("Error creating post:", err) // Debugging
+>>>>>>> 6b85c40 (backend connection)
 		utils.SendJSONError(w, "Failed to create post", http.StatusInternalServerError)
 		return
 	}
 
+<<<<<<< HEAD
 	utils.SendJSONResponse(w, post, http.StatusCreated)
+=======
+	utils.SendJSONResponse(w, map[string]string{"message": "Post created successfully"}, http.StatusCreated)
+>>>>>>> 6b85c40 (backend connection)
 }
 
 // GetPosts fetches posts (with optional filters)

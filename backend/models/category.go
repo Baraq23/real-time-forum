@@ -4,6 +4,7 @@ type Category struct {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 	ID   int    `json:"id" gorm:"primaryKey"`
 	Name string `json:"name" validate:"required" gorm:"unique;not null"`
 }
@@ -22,3 +23,8 @@ type Category struct {
 	Name string `json:"name" validate:"required" gorm:"unique;not null"`
 }
 >>>>>>> 04e48a3 (update on category)
+=======
+	ID   int    `json:"id" gorm:"primaryKey"`
+	Name string `json:"name" validate:"required" gorm:"unique;not null"`
+}
+>>>>>>> 6b85c40 (backend connection)

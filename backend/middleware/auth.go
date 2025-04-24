@@ -8,6 +8,10 @@ import (
 	"forum/utils"
 )
 
+<<<<<<< HEAD
+=======
+// Define a custom type to avoid key collisions
+>>>>>>> 6b85c40 (backend connection)
 type contextKey string
 
 const userIDKey contextKey = "userID"
@@ -21,13 +25,20 @@ func AuthMiddleware(db *sql.DB, next http.Handler) http.Handler {
 			return
 		}
 
+<<<<<<< HEAD
+=======
+		// Use the custom key type
+>>>>>>> 6b85c40 (backend connection)
 		ctx := context.WithValue(r.Context(), userIDKey, userID)
 		next.ServeHTTP(w, r.WithContext(ctx))
 	})
 }
+<<<<<<< HEAD
 
 // GetUserID extracts userID from request context
 func GetUserID(r *http.Request) (int, bool) {
 	userID, ok := r.Context().Value(userIDKey).(int)
 	return userID, ok
 }
+=======
+>>>>>>> 6b85c40 (backend connection)
