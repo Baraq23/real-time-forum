@@ -38,6 +38,7 @@ type Post struct {
 import "time"
 
 type Post struct {
+<<<<<<< HEAD
 	ID            int       `json:"id" gorm:"primaryKey"`
 	Title         string    `json:"title" validate:"required" gorm:"not null"`
 	Content       string    `json:"content" validate:"required" gorm:"not null"`
@@ -50,3 +51,15 @@ type Post struct {
 	CommentCount   int      `json:"comment_count"`  // Number of comments
 }
 >>>>>>> 6b85c40 (backend connection)
+=======
+	ID          int       `json:"id" gorm:"primaryKey"`
+	Title       string    `json:"title" validate:"required" gorm:"not null"`
+	Content     string    `json:"content" validate:"required" gorm:"not null"`
+	Username    string    `json:"username" gorm:"-"`
+	UserID      int       `json:"user_id" gorm:"not null"`
+	CategoryID  *int      `json:"category_id,omitempty"` // Supports both single & multiple categories
+	CategoryIDs []int     `json:"category_ids" gorm:"-"` // Excluded from DB, handled manually
+	CreatedAt   time.Time `json:"created_at" gorm:"autoCreateTime"`
+	UpdatedAt   time.Time `json:"updated_at" gorm:"autoUpdateTime"`
+}
+>>>>>>> 27c0ab7 (add:username to post struct)

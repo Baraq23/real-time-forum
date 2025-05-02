@@ -111,12 +111,18 @@ FOR EACH ROW
 BEGIN
     UPDATE comments SET updated_at = CURRENT_TIMESTAMP WHERE id = OLD.id;
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 27c0ab7 (add:username to post struct)
 END;
 
 CREATE TABLE IF NOT EXISTS categories (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT UNIQUE NOT NULL
 );
+<<<<<<< HEAD
 =======
 END;
 >>>>>>> 6b85c40 (backend connection)
+=======
+>>>>>>> 27c0ab7 (add:username to post struct)

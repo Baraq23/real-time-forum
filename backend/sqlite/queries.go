@@ -143,6 +143,9 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 
 	rows, err := db.Query(`
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 27c0ab7 (add:username to post struct)
 		SELECT 
 			posts.id, 
 			posts.user_id, 
@@ -150,16 +153,22 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 			posts.title, 
 			posts.content, 
 			posts.category_id, 
+<<<<<<< HEAD
 			posts.image_url,
+=======
+>>>>>>> 27c0ab7 (add:username to post struct)
 			posts.created_at, 
 			posts.updated_at
 		FROM posts
 		JOIN users ON posts.user_id = users.id
 		ORDER BY posts.created_at DESC
+<<<<<<< HEAD
 =======
 		SELECT id, user_id, title, content, created_at FROM posts
 		ORDER BY created_at DESC
 >>>>>>> 6b85c40 (backend connection)
+=======
+>>>>>>> 27c0ab7 (add:username to post struct)
 		LIMIT ? OFFSET ?
 	`, limit, offset)
 	if err != nil {
@@ -170,6 +179,7 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 	for rows.Next() {
 		var post models.Post
 <<<<<<< HEAD
+<<<<<<< HEAD
 		err := rows.Scan(
 			&post.ID,
 			&post.UserID,
@@ -178,26 +188,46 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 			&post.Content,
 			&post.CategoryID,
 			&post.ImageURL,
+=======
+		err := rows.Scan(
+			&post.ID,
+			&post.UserID,
+			&post.Username, // You'll need to add this to your Post struct
+			&post.Title,
+			&post.Content,
+			&post.CategoryID,
+>>>>>>> 27c0ab7 (add:username to post struct)
 			&post.CreatedAt,
 			&post.UpdatedAt,
 		)
 		if err != nil {
+<<<<<<< HEAD
 =======
 		if err := rows.Scan(&post.ID, &post.UserID, &post.Title, &post.Content, &post.CreatedAt); err != nil {
 >>>>>>> 6b85c40 (backend connection)
+=======
+>>>>>>> 27c0ab7 (add:username to post struct)
 			return nil, err
 		}
 		posts = append(posts, post)
 	}
+<<<<<<< HEAD
 <<<<<<< HEAD
 	if err := rows.Err(); err != nil {
 		return nil, err
 	}
 =======
 >>>>>>> 6b85c40 (backend connection)
+=======
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+>>>>>>> 27c0ab7 (add:username to post struct)
 
 	return posts, nil
 }
+
+
 
 // DeletePost removes a post by ID
 func DeletePost(db *sql.DB, postID int) error {
@@ -374,7 +404,7 @@ func FetchTrendingPosts(db *sql.DB) ([]models.Post, error) {
 
 	for rows.Next() {
 		var post models.Post
-		if err := rows.Scan(&post.ID, &post.Title, &post.Content, &post.LikeCount, &post.CommentCount); err != nil {
+		if err := rows.Scan(&post.ID, &post.Title, &post.Content, 0, 0); err != nil {
 			return nil, err
 		}
 		posts = append(posts, post)
