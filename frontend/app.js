@@ -207,8 +207,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // Load the default page
     loadPage('home');
 });
+<<<<<<< HEAD
 new App();
 <<<<<<< HEAD
 >>>>>>> 6b85c40 (backend connection)
 =======
 >>>>>>> 57e8d95 (feat: add section body)
+=======
+>>>>>>> ef11096 (Key Improvements Confirmed)
