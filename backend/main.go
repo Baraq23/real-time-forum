@@ -88,6 +88,7 @@ func main() {
 	mux := routes.SetupRoutes(sqlite.DB)
 	handler := middleware.CORS(mux)
 
+<<<<<<< HEAD
 	// Start daily session cleanup in background
 	go scheduleDailyCleanup()
 
@@ -111,6 +112,8 @@ func main() {
 		fs.ServeHTTP(w, r)
 	})))
 
+=======
+>>>>>>> f42fe81 (chore: migrating directory listing prevention to route.go file.)
 	// Start daily session cleanup in background
 	go scheduleDailyCleanup()
 
