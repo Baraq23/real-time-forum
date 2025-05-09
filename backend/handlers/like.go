@@ -7,20 +7,27 @@ import (
 	"net/http"
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 	"forum/models"
 >>>>>>> 6b85c40 (backend connection)
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	"forum/sqlite"
 	"forum/utils"
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 // // LikePost handles liking/disliking a post
 // func LikePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 // 	if r.Method != http.MethodPost {
 // 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 // 		return
 // 	}
+<<<<<<< HEAD
 
 // 	var like models.Like
 // 	err := json.NewDecoder(r.Body).Decode(&like)
@@ -53,32 +60,39 @@ func LikePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 
-	var like models.Like
-	err := json.NewDecoder(r.Body).Decode(&like)
-	if err != nil {
-		http.Error(w, "Invalid request body", http.StatusBadRequest)
-		return
-	}
+// 	var like models.Like
+// 	err := json.NewDecoder(r.Body).Decode(&like)
+// 	if err != nil {
+// 		http.Error(w, "Invalid request body", http.StatusBadRequest)
+// 		return
+// 	}
 
-	// Validate user session
-	userID, err := utils.GetUserIDFromSession(db, r)
-	if err != nil || userID == 0 {
-		http.Error(w, "Unauthorized", http.StatusUnauthorized)
-		return
-	}
+// 	// Validate user session
+// 	userID, err := utils.GetUserIDFromSession(db, r)
+// 	if err != nil || userID == 0 {
+// 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+// 		return
+// 	}
 
-	like.UserID = userID
+// 	like.UserID = userID
 
-	err = sqlite.ToggleLike(db, like.UserID, like.PostID, like.CommentID)
-	if err != nil {
-		utils.SendJSONError(w, "Failed to toggle like", http.StatusInternalServerError)
-		return
-	}
+// 	err = sqlite.ToggleLike(db, like.UserID, like.PostID, like.CommentID)
+// 	if err != nil {
+// 		utils.SendJSONError(w, "Failed to toggle like", http.StatusInternalServerError)
+// 		return
+// 	}
 
+<<<<<<< HEAD
 	utils.SendJSONResponse(w, like, http.StatusCreated)
 }
 >>>>>>> 6b85c40 (backend connection)
+=======
+// 	utils.SendJSONResponse(w, like, http.StatusCreated)
+// }
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 
 func ToggleLike(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
@@ -100,12 +114,17 @@ func ToggleLike(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 
 	// Validate user session
 <<<<<<< HEAD
+<<<<<<< HEAD
 	userID, ok := RequireAuth(db, w, r)
 	if !ok || userID == 0 {
 =======
 	userID, err := utils.GetUserIDFromSession(db, r)
 	if err != nil || userID == 0 {
 >>>>>>> 6b85c40 (backend connection)
+=======
+	userID, ok := RequireAuth(db, w, r)
+	if !ok || userID == 0 {
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
@@ -118,10 +137,14 @@ func ToggleLike(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 
 	// Call the database function to toggle like
 <<<<<<< HEAD
+<<<<<<< HEAD
 	err := sqlite.ToggleLike(db, userID, request.PostID, request.CommentID)
 =======
 	err = sqlite.ToggleLike(db, userID, request.PostID, request.CommentID)
 >>>>>>> 6b85c40 (backend connection)
+=======
+	err := sqlite.ToggleLike(db, userID, request.PostID, request.CommentID)
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	if err != nil {
 		utils.SendJSONError(w, fmt.Sprintf("Database error: %v", err), http.StatusInternalServerError)
 		return

@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"encoding/json"
 <<<<<<< HEAD
+<<<<<<< HEAD
 	"fmt"
 	"io"
 	"log"
@@ -13,10 +14,20 @@ import (
 	"strconv"
 	"time"
 =======
+=======
+	"fmt"
+	"io"
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	"log"
 	"net/http"
+	"os"
+	"path/filepath"
 	"strconv"
+<<<<<<< HEAD
 >>>>>>> 6b85c40 (backend connection)
+=======
+	"time"
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 
 	"forum/models"
 	"forum/sqlite"
@@ -30,6 +41,7 @@ func CreatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 	// Parse multipart form
 	err := r.ParseMultipartForm(10 << 20) // 10 MB limit
@@ -61,20 +73,43 @@ func CreatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	}
 
 	err := json.NewDecoder(r.Body).Decode(&request)
+=======
+	// Parse multipart form
+	err := r.ParseMultipartForm(10 << 20) // 10 MB limit
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	if err != nil {
-		http.Error(w, "Invalid post data", http.StatusBadRequest)
+		http.Error(w, "Could not parse form data", http.StatusBadRequest)
 		return
 	}
 
+	title := r.FormValue("title")
+	content := r.FormValue("content")
+
+	var categoryID *int
+	if cidStr := r.FormValue("category_id"); cidStr != "" {
+		cid, err := strconv.Atoi(cidStr)
+		if err == nil {
+			categoryID = &cid
+		}
+	}
+
 	// Validate user session
+<<<<<<< HEAD
 	userID, err := utils.GetUserIDFromSession(db, r)
 	if err != nil || userID == 0 {
 >>>>>>> 6b85c40 (backend connection)
+=======
+	userID, ok := RequireAuth(db, w, r)
+	if !ok || userID == 0 {
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	// Handle optional image upload
 	var imageURL string
 	file, header, err := r.FormFile("image")
@@ -100,25 +135,36 @@ func CreatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 		imageURL = "/" + dstPath // e.g., "/static/..."
 	}
 
+<<<<<<< HEAD
 	// Create post in database
 	post, err := sqlite.CreatePost(db, &userID, categoryID, title, content, imageURL)
 	if err != nil {
 		log.Println("Error creating post:", err)
 =======
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	// Create post in database
-	err = sqlite.CreatePost(db, userID, request.CategoryID, request.Title, request.Content)
+	post, err := sqlite.CreatePost(db, &userID, categoryID, title, content, imageURL)
 	if err != nil {
+<<<<<<< HEAD
 		log.Println("Error creating post:", err) // Debugging
 >>>>>>> 6b85c40 (backend connection)
+=======
+		log.Println("Error creating post:", err)
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 		utils.SendJSONError(w, "Failed to create post", http.StatusInternalServerError)
 		return
 	}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 	utils.SendJSONResponse(w, post, http.StatusCreated)
 =======
 	utils.SendJSONResponse(w, map[string]string{"message": "Post created successfully"}, http.StatusCreated)
 >>>>>>> 6b85c40 (backend connection)
+=======
+	utils.SendJSONResponse(w, post, http.StatusCreated)
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 }
 
 // GetPosts fetches posts (with optional filters)

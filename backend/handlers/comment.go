@@ -27,12 +27,17 @@ func CreateComment(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 
 	// Validate user session
 <<<<<<< HEAD
+<<<<<<< HEAD
 	userID, ok := RequireAuth(db, w, r)
 	if !ok || userID == 0 {
 =======
 	userID, err := utils.GetUserIDFromSession(db, r)
 	if err != nil || userID == 0 {
 >>>>>>> 6b85c40 (backend connection)
+=======
+	userID, ok := RequireAuth(db, w, r)
+	if !ok || userID == 0 {
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
@@ -40,20 +45,28 @@ func CreateComment(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	comment.UserID = userID
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 	comm, err := sqlite.CreateComment(db, comment.UserID, comment.PostID, comment.Content)
 =======
 	err = sqlite.CreateComment(db, comment.UserID, comment.PostID, comment.Content)
 >>>>>>> 6b85c40 (backend connection)
+=======
+	comm, err := sqlite.CreateComment(db, comment.UserID, comment.PostID, comment.Content)
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	if err != nil {
 		utils.SendJSONError(w, "Failed to create comment", http.StatusInternalServerError)
 		return
 	}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 	utils.SendJSONResponse(w, comm, http.StatusCreated)
 =======
 	utils.SendJSONResponse(w, comment, http.StatusCreated)
 >>>>>>> 6b85c40 (backend connection)
+=======
+	utils.SendJSONResponse(w, comm, http.StatusCreated)
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 }
 
 // GetComments fetches comments for a post

@@ -11,6 +11,7 @@ type User struct {
 	Username     string    `json:"username" gorm:"unique;not null"`
 	Email        string    `json:"email" gorm:"unique;not null"`
 <<<<<<< HEAD
+<<<<<<< HEAD
 	PasswordHash string    `json:"-" gorm:"not null"`
 	AvatarURL    string    `json:"avatar_url" gorm:"default:'/static/default-avatar.png'"` // ✅ New field
 	CreatedAt    time.Time `json:"created_at" gorm:"autoCreateTime"`
@@ -34,6 +35,10 @@ type User struct {
 >>>>>>> a887e0f (Update backend/models/user.go)
 =======
 	PasswordHash string    `json:"-" gorm:"not null"` // ✅ Ensure this field exists
+=======
+	PasswordHash string    `json:"-" gorm:"not null"`
+	AvatarURL    string    `json:"avatar_url" gorm:"default:'/static/default-avatar.png'"` // ✅ New field
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	CreatedAt    time.Time `json:"created_at" gorm:"autoCreateTime"`
 	UpdatedAt    time.Time `json:"updated_at" gorm:"autoUpdateTime"`
 }

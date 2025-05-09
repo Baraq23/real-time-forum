@@ -11,8 +11,6 @@ import (
 >>>>>>> 3b14948 (fix;field for passwordHash in user, error in delete session in db during logout)
 =======
 	"errors"
-	"fmt"
-	"log"
 	"strings"
 >>>>>>> 6b85c40 (backend connection)
 	"time"
@@ -27,6 +25,9 @@ func GetUserByUsername(db *sql.DB, username string) (models.User, error) {
 	var user models.User
 	err := db.QueryRow(`
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 		SELECT id, username, email, password_hash, avatar_url, created_at, updated_at
 		FROM users WHERE username = ?
 	`, username).Scan(
@@ -38,16 +39,20 @@ func GetUserByUsername(db *sql.DB, username string) (models.User, error) {
 		&user.CreatedAt,
 		&user.UpdatedAt,
 	)
+<<<<<<< HEAD
 =======
 		SELECT id, username, email, password_hash, created_at FROM users WHERE username = ?
 	`, username).Scan(&user.ID, &user.Username, &user.Email, &user.PasswordHash, &user.CreatedAt)
 >>>>>>> 6b85c40 (backend connection)
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	if err != nil {
 		return models.User{}, err
 	}
 	return user, nil
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 
 // CreateUser inserts a new user into the database
@@ -79,26 +84,20 @@ func CreatePost(db *sql.DB, userID, categoryID *int, title, content, imageURL st
 	)
 	return post, err
 =======
+=======
+
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 // CreateUser inserts a new user into the database
-func CreateUser(db *sql.DB, username, email, passwordHash string) error {
+func CreateUser(db *sql.DB, username, email, passwordHash, avatarURL string) error {
 	_, err := db.Exec(`
-		INSERT INTO users (username, email, password_hash)
-		VALUES (?, ?, ?)
-	`, username, email, passwordHash)
+		INSERT INTO users (username, email, password_hash, avatar_url)
+		VALUES (?, ?, ?, ?)
+	`, username, email, passwordHash, avatarURL)
 	return err
 }
 
-// CreatePost inserts a new post
-func CreatePost(db *sql.DB, userID int, categoryID *int, title, content string) error {
-	result, err := db.Exec(`
-		INSERT INTO posts (user_id, category_id, title, content, created_at, updated_at)
-		VALUES (?, COALESCE(?, NULL), ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
-	`, userID, categoryID, title, content)
-	if err != nil {
-		log.Println("❌ Error inserting post:", err)
-		return err
-	}
 
+<<<<<<< HEAD
 	rowsAffected, _ := result.RowsAffected()
 	if rowsAffected == 0 {
 		log.Println("⚠️ No rows were inserted.")
@@ -106,6 +105,26 @@ func CreatePost(db *sql.DB, userID int, categoryID *int, title, content string) 
 	fmt.Println("\n", result)
 	return nil
 >>>>>>> 6b85c40 (backend connection)
+=======
+// CreatePost inserts a new post
+func CreatePost(db *sql.DB, userID, categoryID *int, title, content, imageURL string) (models.Post, error) {
+	var post models.Post
+	query := `
+		INSERT INTO posts (user_id, category_id, title, content, image_url)
+		VALUES (?, ?, ?, ?, ?)
+		RETURNING id, user_id, category_id, title, content, image_url, created_at
+	`
+	err := db.QueryRow(query, userID, categoryID, title, content, imageURL).Scan(
+		&post.ID,
+		&post.UserID,
+		&post.CategoryID,
+		&post.Title,
+		&post.Content,
+		&post.ImageURL,
+		&post.CreatedAt,
+	)
+	return post, err
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 }
 
 // GetPost retrieves a single post by ID
@@ -113,6 +132,9 @@ func GetPost(db *sql.DB, postID int) (models.Post, error) {
 	var post models.Post
 	err := db.QueryRow(`
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
         SELECT id, user_id, title, content, category_id, image_url, created_at, updated_at
         FROM posts WHERE id = ?
     `, postID).Scan(
@@ -126,6 +148,7 @@ func GetPost(db *sql.DB, postID int) (models.Post, error) {
 		&post.UpdatedAt,
 	)
 	return post, err
+<<<<<<< HEAD
 =======
         SELECT id, user_id, title, content FROM posts WHERE id = ?
     `, postID).Scan(&post.ID, &post.UserID, &post.Title, &post.Content)
@@ -134,6 +157,8 @@ func GetPost(db *sql.DB, postID int) (models.Post, error) {
 	}
 	return post, nil
 >>>>>>> 6b85c40 (backend connection)
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 }
 
 // GetPosts retrieves posts with pagination
@@ -154,9 +179,13 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 			posts.content, 
 			posts.category_id, 
 <<<<<<< HEAD
+<<<<<<< HEAD
 			posts.image_url,
 =======
 >>>>>>> 27c0ab7 (add:username to post struct)
+=======
+			posts.image_url,
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 			posts.created_at, 
 			posts.updated_at
 		FROM posts
@@ -192,11 +221,15 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 		err := rows.Scan(
 			&post.ID,
 			&post.UserID,
-			&post.Username, // You'll need to add this to your Post struct
+			&post.Username,
 			&post.Title,
 			&post.Content,
 			&post.CategoryID,
+<<<<<<< HEAD
 >>>>>>> 27c0ab7 (add:username to post struct)
+=======
+			&post.ImageURL,
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 			&post.CreatedAt,
 			&post.UpdatedAt,
 		)
@@ -226,8 +259,6 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 
 	return posts, nil
 }
-
-
 
 // DeletePost removes a post by ID
 func DeletePost(db *sql.DB, postID int) error {
@@ -298,6 +329,7 @@ func IsUniqueConstraintError(err error) bool {
 
 // CreateComment inserts a new comment
 <<<<<<< HEAD
+<<<<<<< HEAD
 func CreateComment(db *sql.DB, userID, postID int, content string) (models.Comment, error) {
 	var comment models.Comment
 	query := `
@@ -321,6 +353,23 @@ func CreateComment(db *sql.DB, userID, postID int, content string) error {
 	`, userID, postID, content)
 	return err
 >>>>>>> 6b85c40 (backend connection)
+=======
+func CreateComment(db *sql.DB, userID, postID int, content string) (models.Comment, error) {
+	var comment models.Comment
+	query := `
+		INSERT INTO comments (user_id, post_id, content)
+		VALUES (?, ?, ?)
+		RETURNING id, user_id, post_id, content, created_at
+	`
+	err := db.QueryRow(query, userID, postID, content).Scan(
+		&comment.ID,
+		&comment.UserID,
+		&comment.PostID,
+		&comment.Content,
+		&comment.CreatedAt,
+	)
+	return comment, err
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 }
 
 // GetPostComments retrieves comments for a specific post
@@ -358,9 +407,12 @@ func CreateCategory(db *sql.DB, name string) error {
 
 // GetCategories retrieves all categories
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 // GetCategories retrieves all categories
 >>>>>>> 6b85c40 (backend connection)
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 func GetCategories(db *sql.DB) ([]models.Category, error) {
 	rows, err := db.Query(`SELECT id, name FROM categories`)
 	if err != nil {
@@ -378,6 +430,7 @@ func GetCategories(db *sql.DB) ([]models.Category, error) {
 	}
 	return categories, nil
 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 =======
 // trending
@@ -419,6 +472,8 @@ type Trend struct {
 	Posts int    `json:"posts"`
 }
 >>>>>>> 6b85c40 (backend connection)
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 
 // UpdatePost updates an existing post's title and content
 func UpdatePost(db *sql.DB, postID int, title, content string) error {
@@ -443,6 +498,9 @@ func GetUserByEmail(db *sql.DB, email string) (models.User, error) {
 	var user models.User
 	err := db.QueryRow(`
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 		SELECT id, username, email, password_hash, avatar_url, created_at, updated_at
 		FROM users
 		WHERE email = ?
@@ -455,10 +513,13 @@ func GetUserByEmail(db *sql.DB, email string) (models.User, error) {
 		&user.CreatedAt,
 		&user.UpdatedAt,
 	)
+<<<<<<< HEAD
 =======
 		SELECT id, username, email, password_hash, created_at FROM users WHERE email = ?
 	`, email).Scan(&user.ID, &user.Username, &user.Email, &user.PasswordHash, &user.CreatedAt)
 >>>>>>> 6b85c40 (backend connection)
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	if err != nil {
 		return models.User{}, err
 	}
@@ -652,13 +713,28 @@ func GetUserByID(db *sql.DB, userID int) (*models.User, error) {
 		&user.UpdatedAt,
 =======
 }
+
 func GetUserByID(db *sql.DB, userID int) (*models.User, error) {
 	var user models.User
 
-	query := `SELECT id, username, email, password_hash, created_at, updated_at FROM users WHERE id = ?`
+	query := `
+		SELECT id, username, email, password_hash, avatar_url, created_at, updated_at
+		FROM users
+		WHERE id = ?
+	`
 	err := db.QueryRow(query, userID).Scan(
+<<<<<<< HEAD
 		&user.ID, &user.Username, &user.Email, &user.PasswordHash, &user.CreatedAt, &user.UpdatedAt,
 >>>>>>> 6b85c40 (backend connection)
+=======
+		&user.ID,
+		&user.Username,
+		&user.Email,
+		&user.PasswordHash,
+		&user.AvatarURL,
+		&user.CreatedAt,
+		&user.UpdatedAt,
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	)
 	if err != nil {
 		return nil, err

@@ -21,12 +21,18 @@
     RUN apk --no-cache add sqlite
     
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
     # Install dependencies for serving static files (e.g., to create necessary directories)
     RUN mkdir -p /app/static && \
         chmod -R 777 /app/static
     
+<<<<<<< HEAD
 =======
 >>>>>>> 6b85c40 (backend connection)
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
     # Set working directory inside container
     WORKDIR /app
     
@@ -34,18 +40,28 @@
     COPY --from=builder /app/forum-server /app/
     
 <<<<<<< HEAD
+<<<<<<< HEAD
     # Copy static files if you have any pre-existing static content in the project
     # COPY ./static /app/static
     
 =======
 >>>>>>> 6b85c40 (backend connection)
+=======
+    # Copy static files if you have any pre-existing static content in the project
+    # COPY ./static /app/static
+    
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
     # Expose port (match the port used in `main.go`)
     EXPOSE 8080
     
     # Start the server
     CMD ["/app/forum-server"]
 <<<<<<< HEAD
+<<<<<<< HEAD
      
 =======
     
 >>>>>>> 6b85c40 (backend connection)
+=======
+     
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)

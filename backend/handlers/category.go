@@ -4,9 +4,12 @@ import (
 	"database/sql"
 	"encoding/json"
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 	"log"
 >>>>>>> 6b85c40 (backend connection)
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	"net/http"
 
 	"forum/models"
@@ -45,13 +48,17 @@ func GetCategories(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	categories, err := sqlite.GetCategories(db)
 	if err != nil {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 		log.Printf("Error fetching categories: %v", err) // Log the error
 >>>>>>> 6b85c40 (backend connection)
+=======
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 		utils.SendJSONError(w, "Failed to fetch categories", http.StatusInternalServerError)
 		return
 	}
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 	utils.SendJSONResponse(w, categories, http.StatusOK)
 }
@@ -64,3 +71,7 @@ func GetCategories(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	utils.SendJSONResponse(w, categories, http.StatusOK)
 }
 >>>>>>> 6b85c40 (backend connection)
+=======
+	utils.SendJSONResponse(w, categories, http.StatusOK)
+}
+>>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
