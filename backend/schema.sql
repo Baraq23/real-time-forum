@@ -2,6 +2,7 @@
 <<<<<<< HEAD
 -- schema.sql: SQLite Database Schema
 
+<<<<<<< HEAD
 =======
 >>>>>>> 6b85c40 (backend connection)
 =======
@@ -16,6 +17,10 @@
 CREATE TABLE IF NOT EXISTS users (
 <<<<<<< HEAD
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+=======
+CREATE TABLE IF NOT EXISTS users (
+    id TEXT PRIMARY KEY,
+>>>>>>> d22d32e (change: user id field in user from an in to string using uuid generation)
     username TEXT UNIQUE NOT NULL,
     email TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
