@@ -148,26 +148,32 @@ func CreatePost(db *sql.DB, userID, categoryID *int, title, content, imageURL st
 >>>>>>> 3209f96 (update db insertion when creating post)
 }
 
-// GetPost retrieves a single post by ID
+// GetPost retrieves a single post by ID with its category IDs
 func GetPost(db *sql.DB, postID int) (models.Post, error) {
 	var post models.Post
+
+	// Fetch main post data
 	err := db.QueryRow(`
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
 >>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
         SELECT id, user_id, title, content, category_id, image_url, created_at, updated_at
+=======
+        SELECT id, user_id, title, content, image_url, created_at, updated_at
+>>>>>>> e939ce6 (update: fetch post data inclusive of category ids)
         FROM posts WHERE id = ?
     `, postID).Scan(
 		&post.ID,
 		&post.UserID,
 		&post.Title,
 		&post.Content,
-		&post.CategoryID,
 		&post.ImageURL,
 		&post.CreatedAt,
 		&post.UpdatedAt,
 	)
+<<<<<<< HEAD
 	return post, err
 <<<<<<< HEAD
 =======
@@ -180,7 +186,30 @@ func GetPost(db *sql.DB, postID int) (models.Post, error) {
 >>>>>>> 6b85c40 (backend connection)
 =======
 >>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
+=======
+	if err != nil {
+		return post, err
+	}
+
+	// Fetch category IDs from join table
+	rows, err := db.Query(`SELECT category_id FROM post_categories WHERE post_id = ?`, postID)
+	if err != nil {
+		return post, err
+	}
+	defer rows.Close()
+
+	for rows.Next() {
+		var catID int
+		if err := rows.Scan(&catID); err != nil {
+			return post, err
+		}
+		post.CategoryIDs = append(post.CategoryIDs, catID)
+	}
+
+	return post, nil
+>>>>>>> e939ce6 (update: fetch post data inclusive of category ids)
 }
+
 
 // GetPosts retrieves posts with pagination
 func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
