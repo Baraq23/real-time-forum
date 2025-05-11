@@ -58,6 +58,7 @@ func CreatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 
 	// Validate user session
 	userID, ok := RequireAuth(db, w, r)
+<<<<<<< HEAD
 	if !ok || userID == 0 {
 =======
 	// Use a temporary struct for decoding JSON
@@ -97,6 +98,9 @@ func CreatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	userID, ok := RequireAuth(db, w, r)
 	if !ok || userID == 0 {
 >>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
+=======
+	if !ok || userID == "" {
+>>>>>>> 35cf88b (updating the correct data type in checks for user id)
 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
@@ -214,7 +218,7 @@ func UpdatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 
 	// Validate user session
 	userID, err := utils.GetUserIDFromSession(db, r)
-	if err != nil || userID == 0 {
+	if err != nil || userID == "" {
 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
@@ -256,7 +260,7 @@ func DeletePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 
 	// Validate user session
 	userID, err := utils.GetUserIDFromSession(db, r)
-	if err != nil || userID == 0 {
+	if err != nil || userID == "" {
 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
