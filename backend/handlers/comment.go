@@ -29,6 +29,7 @@ func CreateComment(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 	userID, ok := RequireAuth(db, w, r)
+<<<<<<< HEAD
 	if !ok || userID == 0 {
 =======
 	userID, err := utils.GetUserIDFromSession(db, r)
@@ -38,6 +39,9 @@ func CreateComment(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	userID, ok := RequireAuth(db, w, r)
 	if !ok || userID == 0 {
 >>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
+=======
+	if !ok || userID == "" {
+>>>>>>> cb4cc44 (updating the correct data type in checks for user id)
 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
@@ -117,7 +121,7 @@ func DeleteComment(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 
 	// Validate user session and check if the user is the author of the comment
 	userID, err := utils.GetUserIDFromSession(db, r)
-	if err != nil || userID == 0 {
+	if err != nil || userID == "" {
 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
