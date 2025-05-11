@@ -6,6 +6,7 @@ type Like struct {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 2e5b524 (modified:   backend/models/like.go)
 	ID        int  `json:"id" gorm:"primaryKey"`
@@ -21,6 +22,9 @@ type Like struct {
 >>>>>>> 3996ff2 (change like struct to have field of type dislike/like)
 =======
 	UserID    int    `json:"user_id" validate:"required"`
+=======
+	UserID    string   `json:"user_id" validate:"required"`
+>>>>>>> 9ebc57b (updating category id to string data type)
 	PostID    *int   `json:"post_id,omitempty"`
 	CommentID *int   `json:"comment_id,omitempty"`
 	Type      string `json:"type" validate:"required,oneof=like dislike"` // must be "like" or "dislike"
