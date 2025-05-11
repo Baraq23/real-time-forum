@@ -53,13 +53,8 @@ func CreatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	title := r.FormValue("title")
 	content := r.FormValue("content")
 
-	var categoryID *int
-	if cidStr := r.FormValue("category_id"); cidStr != "" {
-		cid, err := strconv.Atoi(cidStr)
-		if err == nil {
-			categoryID = &cid
-		}
-	}
+	// Get category names from the form
+	categoryNames := r.Form["category_names[]"]
 
 	// Validate user session
 	userID, ok := RequireAuth(db, w, r)
@@ -132,12 +127,24 @@ func CreatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		imageURL = "/" + dstPath // e.g., "/static/..."
+		imageURL = "/" + dstPath
 	}
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 	// Create post in database
 	post, err := sqlite.CreatePost(db, &userID, categoryID, title, content, imageURL)
+=======
+	// Get category IDs by resolving category names
+	categoryIDs, err := sqlite.GetOrCreateCategoryIDs(db, categoryNames)
+	if err != nil {
+		http.Error(w, "Failed to resolve categories", http.StatusInternalServerError)
+		return
+	}
+
+	// Create the post with categories
+	post, err := sqlite.CreatePost(db, userID, categoryIDs, title, content, imageURL)
+>>>>>>> 85a9394 (adjust category ids in post creation and creating helper function to resolve category names to ids)
 	if err != nil {
 		log.Println("Error creating post:", err)
 =======
@@ -158,6 +165,10 @@ func CreatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+	// Send response
+>>>>>>> 85a9394 (adjust category ids in post creation and creating helper function to resolve category names to ids)
 	utils.SendJSONResponse(w, post, http.StatusCreated)
 =======
 	utils.SendJSONResponse(w, map[string]string{"message": "Post created successfully"}, http.StatusCreated)
