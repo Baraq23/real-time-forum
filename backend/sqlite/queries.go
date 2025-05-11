@@ -211,11 +211,11 @@ func GetPost(db *sql.DB, postID int) (models.Post, error) {
 }
 
 
-// GetPosts retrieves posts with pagination
 func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 	var posts []models.Post
 	offset := (page - 1) * limit
 
+	// Query basic post data
 	rows, err := db.Query(`
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -227,9 +227,12 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 			users.username, 
 			posts.title, 
 			posts.content, 
+<<<<<<< HEAD
 			posts.category_id, 
 <<<<<<< HEAD
 <<<<<<< HEAD
+=======
+>>>>>>> f2dd843 (update: fetch posts data inclusive of category ids)
 			posts.image_url,
 =======
 >>>>>>> 27c0ab7 (add:username to post struct)
@@ -255,6 +258,8 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 	}
 	defer rows.Close()
 
+	postMap := make(map[int]*models.Post)
+
 	for rows.Next() {
 		var post models.Post
 <<<<<<< HEAD
@@ -265,7 +270,6 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 			&post.Username,
 			&post.Title,
 			&post.Content,
-			&post.CategoryID,
 			&post.ImageURL,
 =======
 		err := rows.Scan(
@@ -292,8 +296,11 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 >>>>>>> 27c0ab7 (add:username to post struct)
 			return nil, err
 		}
+		post.CategoryIDs = []int{}
+		postMap[post.ID] = &post
 		posts = append(posts, post)
 	}
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 	if err := rows.Err(); err != nil {
@@ -306,6 +313,47 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 		return nil, err
 	}
 >>>>>>> 27c0ab7 (add:username to post struct)
+=======
+
+	// Collect category IDs for all posts
+	postIDs := []any{}
+	for _, post := range posts {
+		postIDs = append(postIDs, post.ID)
+	}
+
+	// Early return if no posts
+	if len(postIDs) == 0 {
+		return posts, nil
+	}
+
+	// Prepare IN clause placeholders (?, ?, ?)
+	placeholders := make([]string, len(postIDs))
+	for i := range placeholders {
+		placeholders[i] = "?"
+	}
+
+	query := fmt.Sprintf(`
+		SELECT post_id, category_id
+		FROM post_categories
+		WHERE post_id IN (%s)
+	`, strings.Join(placeholders, ","))
+
+	catRows, err := db.Query(query, postIDs...)
+	if err != nil {
+		return nil, err
+	}
+	defer catRows.Close()
+
+	for catRows.Next() {
+		var postID, categoryID int
+		if err := catRows.Scan(&postID, &categoryID); err != nil {
+			return nil, err
+		}
+		if post, ok := postMap[postID]; ok {
+			post.CategoryIDs = append(post.CategoryIDs, categoryID)
+		}
+	}
+>>>>>>> f2dd843 (update: fetch posts data inclusive of category ids)
 
 	return posts, nil
 }
