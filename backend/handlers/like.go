@@ -122,6 +122,7 @@ func ToggleLike(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 	userID, ok := RequireAuth(db, w, r)
+<<<<<<< HEAD
 	if !ok || userID == 0 {
 =======
 	userID, err := utils.GetUserIDFromSession(db, r)
@@ -131,6 +132,9 @@ func ToggleLike(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	userID, ok := RequireAuth(db, w, r)
 	if !ok || userID == 0 {
 >>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
+=======
+	if !ok || userID == "" {
+>>>>>>> 6344e05 (updating the correct data type in checks for user id)
 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
