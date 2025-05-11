@@ -4,6 +4,7 @@ type Like struct {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 2e5b524 (modified:   backend/models/like.go)
 	ID        int  `json:"id" gorm:"primaryKey"`
@@ -11,6 +12,12 @@ type Like struct {
 	PostID    *int `json:"post_id,omitempty"`
 	CommentID *int `json:"comment_id,omitempty"` // Allows NULL for post likes
 	IsLike    bool `json:"is_like" validate:"required" gorm:"not null"`
+=======
+	UserID    int     `json:"user_id" validate:"required"`
+	PostID    *int    `json:"post_id,omitempty"`
+	CommentID *int    `json:"comment_id,omitempty"`
+	Type      string  `json:"type" validate:"required,oneof=like dislike"` // must be "like" or "dislike"
+>>>>>>> 3996ff2 (change like struct to have field of type dislike/like)
 }
 <<<<<<< HEAD
 =======
