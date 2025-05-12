@@ -1,5 +1,8 @@
 # --- Stage 1: Build Stage ---
-    FROM golang:1.20-alpine AS builder
+    FROM golang:1.23.0-alpine AS builder
+
+    # Install required build tools for CGO
+    RUN apk add --no-cache gcc musl-dev sqlite-dev
 
     # Set working directory inside container
     WORKDIR /app
@@ -11,9 +14,12 @@
     # Copy application source code
     COPY . .
     
+    # Set CGO enabled for sqlite
+    ENV CGO_ENABLED=1
+
     # Build the Go binary
     RUN go build -o forum-server main.go
-    
+
     # --- Stage 2: Final Minimal Image ---
     FROM alpine:latest
     
@@ -38,9 +44,13 @@
     
     # Copy the built binary from the builder stage
     COPY --from=builder /app/forum-server /app/
+<<<<<<< HEAD
     
 <<<<<<< HEAD
 <<<<<<< HEAD
+=======
+    COPY --from=builder /app/schema.sql /app/
+>>>>>>> 9de5c99 (update post id in comment for filter, update dockerfile to enable cgo gcc)
     # Copy static files if you have any pre-existing static content in the project
     # COPY ./static /app/static
     
