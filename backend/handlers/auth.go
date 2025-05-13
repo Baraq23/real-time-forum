@@ -296,7 +296,19 @@ func RequireAuth(db *sql.DB, w http.ResponseWriter, r *http.Request) (string, bo
 	return userID, true
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> 6b85c40 (backend connection)
 =======
 >>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
+=======
+
+func GetOwner(db *sql.DB, w http.ResponseWriter, r *http.Request) {
+	userId := r.URL.Query().Get("user_id")
+	user, err := sqlite.GetUserByID(db, userId)
+	if err != nil {
+		utils.SendJSONError(w, "Wrong User Id", http.StatusBadRequest)
+	}
+	utils.SendJSONResponse(w, user, http.StatusOK)
+}
+>>>>>>> eee8992 (get owner of post or comment by owner id)
