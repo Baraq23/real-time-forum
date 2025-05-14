@@ -213,6 +213,18 @@ func GetPost(db *sql.DB, postID int) (models.Post, error) {
 >>>>>>> e939ce6 (update: fetch post data inclusive of category ids)
 }
 
+func GetAvatar(db *sql.DB, userId string, post models.Post) error {
+	fmt.Println("profile avatar before:", post.ProfileAvatar)
+
+	query := `SELECT avatar_url FROM users  WHERE id = ? `
+	err := db.QueryRow(query, userId).Scan(
+		&post.ProfileAvatar,
+	)
+
+	fmt.Println("profile avatar:", post.ProfileAvatar)
+	return err
+}
+
 func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 	offset := (page - 1) * limit
 
@@ -291,11 +303,15 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 		)
 		if err != nil {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 		if err := rows.Scan(&post.ID, &post.UserID, &post.Title, &post.Content, &post.CreatedAt); err != nil {
 >>>>>>> 6b85c40 (backend connection)
 =======
 >>>>>>> 27c0ab7 (add:username to post struct)
+=======
+			fmt.Println(err)
+>>>>>>> c27eb8c (fix: wip: introduce backend query to get profile avatar and add it to posts to be recieved in the backend.)
 			return nil, err
 		}
 		post.CategoryIDs = []int{}
@@ -365,6 +381,10 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 		posts = append(posts, *post)
 	}
 
+	// for k, v := range posts {
+	// 	fmt.Println(k,v)
+	// 	fmt.Println("----------------------------------------------")
+	// }
 	return posts, nil
 }
 
