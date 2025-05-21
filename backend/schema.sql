@@ -53,6 +53,7 @@ updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 -- Sessions Table
 
 CREATE TABLE IF NOT EXISTS sessions (
+<<<<<<< HEAD
 
 id TEXT PRIMARY KEY,
 
@@ -62,6 +63,12 @@ created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 
 FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 
+=======
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+>>>>>>> c4a345e (updating user id field to text)
 );
 
 
@@ -79,7 +86,7 @@ CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
 CREATE TABLE IF NOT EXISTS posts (
 <<<<<<< HEAD
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER NOT NULL,
+    user_id TEXT NOT NULL,
     title TEXT NOT NULL,
     content TEXT NOT NULL,
 <<<<<<< HEAD
@@ -193,9 +200,14 @@ FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE
 -- Comments Table
 CREATE TABLE IF NOT EXISTS comments (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+<<<<<<< HEAD
     user_id INTEGER NOT NULL,
     post_id INTEGER,
     parent_comment_id INTEGER, -- <== NEW
+=======
+    user_id TEXT NOT NULL,
+    post_id INTEGER NOT NULL,
+>>>>>>> c4a345e (updating user id field to text)
     content TEXT NOT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -203,12 +215,23 @@ CREATE TABLE IF NOT EXISTS comments (
     FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
     FOREIGN KEY (parent_comment_id) REFERENCES comments(id) ON DELETE CASCADE
 );
+-- ReplyComments Table
+CREATE TABLE IF NOT EXISTS replycomments (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL,
+    parent_comment_id INTEGER NOT NULL,
+    content TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (parent_comment_id) REFERENCES comments(id) ON DELETE CASCADE
+);
 
 
 >>>>>>> 60f6b57 (adding comment reply section)
 -- Likes Table (Supports both post and comment likes and allows dislikes)
 CREATE TABLE IF NOT EXISTS likes (
-    user_id INTEGER NOT NULL,
+    user_id TEXT NOT NULL,
     post_id INTEGER,
     comment_id INTEGER,
     type TEXT NOT NULL CHECK(type IN ('like', 'dislike')),
