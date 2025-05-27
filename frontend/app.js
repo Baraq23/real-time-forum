@@ -2,6 +2,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 
 function getTimeAgo(date) {
@@ -95,6 +96,8 @@ import { NavigationManager } from './components/navigation.js';
 
 =======
 >>>>>>> 35eba35 (feat: add auth buttons , fix likes and dislike buttons)
+=======
+>>>>>>> 5b96331 (feat: add auth buttons , fix likes and dislike buttons)
 let forumPosts;
 <<<<<<< HEAD
 >>>>>>> ff6a136 (feat: add filter through category buttons.)
@@ -170,9 +173,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     await renderPosts(forumPosts);
     await renderCategories();
     setupAuthButtons();
+<<<<<<< HEAD
     setupMenuHandlers();
 });
 >>>>>>> 180d308 (Refactoring front end files, deleted unnecessary files)
+=======
+});
+>>>>>>> 5b96331 (feat: add auth buttons , fix likes and dislike buttons)
 
 
 // function to render nav logo
@@ -473,6 +480,7 @@ async function handlePostFormSubmit(event) {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 <<<<<<< HEAD
 
@@ -490,6 +498,8 @@ document.addEventListener("DOMContentLoaded", () => {
 >>>>>>> 8466dc5 (Refactor: render Create Post section to include post title and category dropdown)
 =======
 >>>>>>> 35eba35 (feat: add auth buttons , fix likes and dislike buttons)
+=======
+>>>>>>> 5b96331 (feat: add auth buttons , fix likes and dislike buttons)
 // Fetch & Render Categories
 async function renderCategories() {
     try {
@@ -654,6 +664,7 @@ document.addEventListener("click", async (event) => {
 });
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 new App();
 <<<<<<< HEAD
 >>>>>>> 6b85c40 (backend connection)
@@ -662,6 +673,8 @@ new App();
 =======
 >>>>>>> ef11096 (Key Improvements Confirmed)
 =======
+=======
+>>>>>>> 5b96331 (feat: add auth buttons , fix likes and dislike buttons)
 
 // load post likes & dislikes
 
@@ -705,9 +718,12 @@ async function loadPostsLikes() {
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
     
 >>>>>>> efb9d0b (feat: add likes and dislike counts on posts.)
 =======
+=======
+>>>>>>> 5b96331 (feat: add auth buttons , fix likes and dislike buttons)
 
 // load comments
 
@@ -1071,8 +1087,11 @@ async function loadCommentsLikes() {
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> fd443fb (feat: showing dislikes and likes for comments.)
 =======
+=======
+>>>>>>> 5b96331 (feat: add auth buttons , fix likes and dislike buttons)
 
 // Setup Authentication UI (moved to global scope)
 async function setupAuthButtons() {
@@ -1323,6 +1342,7 @@ document.addEventListener("DOMContentLoaded", function() {
             }
     
             try {
+<<<<<<< HEAD
                 // Register the user
                 const registerResponse = await fetch("http://localhost:8080/api/register", {
                     method: "POST",
@@ -1376,6 +1396,26 @@ document.addEventListener("DOMContentLoaded", function() {
             } catch (error) {
                 console.error("Registration error:", error);
                 alert(`Registration failed: ${error.message}`);
+=======
+                const response = await fetch("http://localhost:8080/api/register", {
+                    method: "POST",
+                    body: formData
+                    // ❌ Do NOT set headers like 'Content-Type': browser will handle it
+                });
+    
+                if (response.ok) {
+                    alert("Registration successful!");
+                    mainContainer.classList.remove("blur");
+                    authModal.classList.add("hidden");
+                    location.reload();
+                } else {
+                    const errText = await response.text();
+                    alert(`Registration failed: ${errText}`);
+                }
+            } catch (error) {
+                console.error("Registration error:", error);
+                alert("Registration failed. Please try again.");
+>>>>>>> 5b96331 (feat: add auth buttons , fix likes and dislike buttons)
             }
         });
     }
@@ -1387,6 +1427,7 @@ document.addEventListener("DOMContentLoaded", function() {
             activeForm.click();
         }
     });
+<<<<<<< HEAD
 });
 <<<<<<< HEAD
 >>>>>>> 35eba35 (feat: add auth buttons , fix likes and dislike buttons)
@@ -1557,3 +1598,6 @@ function setupMenuHandlers() {
     });
 }
 >>>>>>> eff523a (feat: add profile instance; add trending post instance; add save post instance)
+=======
+});
+>>>>>>> 5b96331 (feat: add auth buttons , fix likes and dislike buttons)
