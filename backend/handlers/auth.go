@@ -318,10 +318,14 @@ func LoginUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 func GetUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	userID, err := utils.GetUserIDFromSession(db, r)
 <<<<<<< HEAD
+<<<<<<< HEAD
 	// log.Printf("errr: %v\n", err)
 =======
 	log.Printf("errr: %v\n", err)
 >>>>>>> 922ae3a (chore: add log to print out errors. fix the image upload feature , increase size of auth data to 10 mb)
+=======
+	// log.Printf("errr: %v\n", err)
+>>>>>>> baeb31b (chore: comment out the log error)
 
 	if err != nil {
 		utils.SendJSONError(w, "Unauthorized1", http.StatusUnauthorized)
