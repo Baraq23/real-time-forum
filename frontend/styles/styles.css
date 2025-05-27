@@ -2145,6 +2145,9 @@ img {
     color: var(--bg-color);
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 0ec3f9c (feat: implement sidebar components. create profile instance, save post instance and trending posts instance)
 
 /* Post Feed Section */
 #postFeed {
@@ -2230,9 +2233,12 @@ img {
     text-align: center;
     font-size: 1.1rem;
 }
+<<<<<<< HEAD
 
 }
 =======
 >>>>>>> f3228b6 (styles: sylise the authentication form)
 =======
 >>>>>>> 58842b1 (styles:  modify the auth page)
+=======
+>>>>>>> 0ec3f9c (feat: implement sidebar components. create profile instance, save post instance and trending posts instance)
