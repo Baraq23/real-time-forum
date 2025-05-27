@@ -129,6 +129,7 @@ img {
     transition: all 0.3s ease;
     white-space: nowrap;
     min-width: 80px;
+<<<<<<< HEAD
 }
 
 /* User info when logged in */
@@ -331,39 +332,214 @@ img {
     background: rgba(255, 255, 255, 0.1);
 }
 =======
+=======
+}
+
+/* User info when logged in */
+>>>>>>> 58842b1 (styles:  modify the auth page)
 .nav-user-info {
     display: flex;
     align-items: center;
     gap: 10px;
+    padding: 4px;
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
 }
 
 .nav-avatar {
-    width: 35px;
-    height: 35px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1px solid #ccc;
+    border: 2px solid var(--primary-color);
+    flex-shrink: 0;
 }
 
 .nav-username {
+    color: var(--primary-color);
     font-weight: 500;
-    color: #333;
+    margin: 0 4px;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .logout-btn {
     background: none;
     border: none;
-    color: #444;
-    font-size: 16px;
+    color: var(--primary-color);
+    font-size: 0.9rem;
     cursor: pointer;
+    padding: 5px 10px;
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
+    opacity: 0.9;
+}
+
+/* Responsive Navbar */
+@media screen and (max-width: 1024px) {
+    .navbar {
+        padding: 0.8rem 1rem;
+    }
+
+    .nav-search {
+        width: 35%;
+        min-width: 180px;
+    }
+
+    .nav-username {
+        max-width: 120px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .navbar {
+        padding: 0.8rem;
+        gap: 8px;
+        flex-wrap: nowrap;
+    }
+
+    #navLogoContainer {
+        order: 1;
+        margin-right: 0;
+    }
+
+    .nav-auth {
+        order: 2;
+        margin-left: 0;
+    }
+
+    .nav-search {
+        order: 3;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        border-radius: 0;
+        background: var(--nav-bar-color);
+        padding: 0.5rem 1rem;
+        border: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-search input {
+        background: white;
+        border-radius: 20px;
+        padding: 8px 16px 8px 40px;
+    }
+
+    .search-icon {
+        color: var(--nav-bar-color);
+        z-index: 1;
+        left: 24px;
+    }
+
+    .nav-username {
+        display: none;
+    }
+
+    .nav-user-info {
+        gap: 6px;
+    }
+
+    .logout-btn {
+        padding: 4px 8px;
+        font-size: 0.85rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .navbar {
+        padding: 0.6rem;
+    }
+
+    .nav-logo {
+        width: 50px;
+        height: 35px;
+    }
+
+    .nav-auth {
+        gap: 6px;
+    }
+
+    .nav-auth button {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        min-width: 70px;
+    }
+
+    .nav-avatar {
+        width: 28px;
+        height: 28px;
+    }
+
+    .nav-search {
+        padding: 0.5rem;
+    }
+
+    .nav-search input {
+        font-size: 0.9rem;
+        padding: 6px 16px 6px 35px;
+    }
+
+    .search-icon {
+        font-size: 14px;
+        left: 16px;
+    }
+}
+
+@media screen and (max-width: 360px) {
+    .navbar {
+        padding: 0.5rem;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    #navLogoContainer {
+        width: auto;
+        margin-bottom: 0;
+    }
+
+    .nav-auth {
+        width: auto;
+        justify-content: flex-end;
+    }
+
+    .nav-auth button {
+        padding: 6px 8px;
+        font-size: 0.8rem;
+        min-width: 60px;
+    }
+
+    .nav-search {
+        padding: 0.5rem;
+    }
+
+    .nav-search input {
+        padding: 5px 16px 5px 32px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Hover effects */
+.nav-auth button:hover {
+    background: var(--bg-color);
+    color: var(--primary-color);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
 }
 
 .logout-btn:hover {
-    color: #e00;
+    background: rgba(255, 255, 255, 0.1);
 }
 
+<<<<<<< HEAD
 >>>>>>> 707fc58 (styles: add styes to new auth form)
 
+=======
+>>>>>>> 58842b1 (styles:  modify the auth page)
 /* ===== Layout ===== */
 .container {
     display: grid;
@@ -927,6 +1103,7 @@ img {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /* Auth Container */
 .cont {
     background: #fff;
@@ -1141,196 +1318,226 @@ img {
     }
 =======
 /* Login Form Styles */
+=======
+/* Auth Container */
+>>>>>>> 58842b1 (styles:  modify the auth page)
 .cont {
-    overflow: hidden;
+    background: #fff;
+    border-radius: 10px;
     position: relative;
+    overflow: hidden;
     width: 900px;
     height: 550px;
-    background: #fff;
-    box-shadow: 0 19px 38px rgba(0, 0, 0, 0.30), 0 15px 12px rgba(0, 0, 0, 0.22);
-    border-radius: 15px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
 }
 
-.form {
-    position: relative;
-    width: 640px;
-    height: 100%;
-    padding: 50px 30px;
-    -webkit-transition: -webkit-transform 1.2s ease-in-out;
-    transition: transform 1.2s ease-in-out;
-}
-
+/* Sliding overlay */
 .sub-cont {
-    overflow: hidden;
     position: absolute;
-    left: 640px;
+    left: 50%;
     top: 0;
-    width: 900px;
+    width: 50%;
     height: 100%;
-    padding-left: 260px;
-    background: #fff;
-    -webkit-transition: -webkit-transform 1.2s ease-in-out;
-    transition: transform 1.2s ease-in-out;
+    overflow: hidden;
+    transition: transform 0.6s ease-in-out;
+    z-index: 200;
 }
 
 .cont.s-signup .sub-cont {
-    -webkit-transform: translate3d(-640px, 0, 0);
-    transform: translate3d(-640px, 0, 0);
+    transform: translate3d(-100%, 0, 0);
 }
 
+/* Image overlay */
 .img {
-    overflow: hidden;
-    z-index: 2;
     position: absolute;
-    left: 0;
-    top: 0;
-    width: 260px;
+    left: -100%;
+    width: 200%;
     height: 100%;
-    padding-top: 360px;
-    background: var(--bg-color);
+    background: linear-gradient(to right, var(--bg-color), var(--hover-color));
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.6s ease-in-out;
 }
 
+.cont.s-signup .img {
+    transform: translate3d(50%, 0, 0);
+}
+
+/* Text containers */
 .img-text {
-    z-index: 2;
     position: absolute;
-    left: 0;
-    top: 50px;
-    width: 100%;
-    padding: 0 20px;
+    width: 50%;
+    top: 50%;
+    padding: 0 30px;
+    color: #fff;
     text-align: center;
-    color: #fff;
-    -webkit-transition: -webkit-transform 1.2s ease-in-out;
-    transition: transform 1.2s ease-in-out;
+    transition: all 0.6s ease-in-out;
+    transform: translateY(-50%);
+    opacity: 0;
+    visibility: hidden;
 }
 
-.img-btn {
-    overflow: hidden;
-    z-index: 2;
-    position: relative;
-    width: 100px;
-    height: 36px;
-    margin: 0 auto;
-    background: transparent;
-    color: #fff;
-    text-transform: uppercase;
-    font-size: 15px;
-    cursor: pointer;
+/* Sign In text (initial state) */
+.img-text.m-in {
+    right: 0;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%);
 }
 
-.img-btn:after {
-    content: '';
-    z-index: 2;
-    position: absolute;
+.cont.s-signup .img-text.m-in {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-50%) translateX(100%);
+}
+
+/* Sign Up text */
+.img-text.m-up {
     left: 0;
-    top: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-50%) translateX(-100%);
+}
+
+.cont.s-signup .img-text.m-up {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+}
+
+/* Text styling */
+.img-text h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    font-weight: 500;
+    opacity: 1;
+}
+
+.img-text p {
+    font-size: 16px;
+    line-height: 1.5;
+    opacity: 1;
+}
+
+/* Toggle button */
+.img-btn {
+    position: absolute;
+    left: 50%;
+    top: 65%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    color: #fff;
+    text-align: center;
+    z-index: 10;
     width: 100%;
-    height: 100%;
-    border: 2px solid #fff;
-    border-radius: 30px;
 }
 
 .img-btn span {
-    position: absolute;
-    left: 0;
-    top: 0;
-    display: -webkit-box;
-    display: flex;
-    -webkit-box-pack: center;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    -webkit-transition: -webkit-transform 1.2s;
-    transition: transform 1.2s;
+    font-weight: 500;
+    padding: 12px 30px;
+    border: 2px solid #fff;
+    border-radius: 30px;
+    display: inline-block;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+/* Button visibility */
+.img-btn span.m-up {
+    opacity: 0;
+    visibility: hidden;
 }
 
 .img-btn span.m-in {
-    -webkit-transform: translateY(-72px);
-    transform: translateY(-72px);
-}
-
-.cont.s-signup .img-btn span.m-in {
-    -webkit-transform: translateY(0);
-    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
 }
 
 .cont.s-signup .img-btn span.m-up {
-    -webkit-transform: translateY(72px);
-    transform: translateY(72px);
+    opacity: 1;
+    visibility: visible;
 }
 
-.sign-in {
-    padding-top: 65px;
-    -webkit-transition-timing-function: ease-out;
-    transition-timing-function: ease-out;
+.cont.s-signup .img-btn span.m-in {
+    opacity: 0;
+    visibility: hidden;
 }
 
-.cont.s-signup .sign-in {
-    -webkit-transition-timing-function: ease-in-out;
-    transition-timing-function: ease-in-out;
-    -webkit-transition-duration: 1.2s;
-    transition-duration: 1.2s;
-    -webkit-transform: translate3d(640px, 0, 0);
-    transform: translate3d(640px, 0, 0);
+/* Forms */
+.form {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    padding: 50px 30px;
+    transition: all 0.6s ease-in-out;
+    opacity: 0;
+    visibility: hidden;
 }
 
-.sign-up {
-    -webkit-transform: translate3d(-900px, 0, 0);
-    transform: translate3d(-900px, 0, 0);
+.form.sign-in {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
 }
 
-.cont.s-signup .sign-up {
-    -webkit-transform: translate3d(0, 0, 0);
-    transform: translate3d(0, 0, 0);
+.cont.s-signup .form.sign-in {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-100%);
 }
 
-/* Form specific styles */
-.form label {
-    display: block;
-    width: 260px;
-    margin: 25px auto 0;
-    text-align: center;
+.form.sign-up {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(100%);
+    z-index: 1;
 }
 
-.form label span {
-    font-size: 14px;
-    font-weight: 600;
-    color: #505f75;
-    text-transform: uppercase;
+.cont.s-signup .form.sign-up {
+    transform: translateX(-100%);
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
 }
 
-.form input {
-    display: block;
-    width: 100%;
-    margin-top: 5px;
-    font-size: 16px;
-    padding-bottom: 5px;
-    border-bottom: 1px solid rgba(109, 93, 93, 0.4);
-    text-align: center;
-    font-family: 'Nunito', sans-serif;
-}
+/* Responsive Design */
+@media (max-width: 768px) {
+    .cont {
+        width: 90%;
+        height: auto;
+        min-height: 500px;
+    }
 
-.form button.submit {
-    display: block;
-    margin: 0 auto;
-    width: 260px;
-    height: 36px;
-    border-radius: 30px;
-    color: #fff;
-    font-size: 15px;
-    cursor: pointer;
-    background: var(--bg-color);
-    margin-top: 40px;
-    margin-bottom: 30px;
-    text-transform: uppercase;
-    font-weight: 600;
-    font-family: 'Nunito', sans-serif;
-    transition: .5s;
-}
+    .form {
+        width: 100%;
+        padding: 30px 20px;
+    }
 
+<<<<<<< HEAD
 .form button.submit:hover {
     background: var(--hover-color);
 >>>>>>> f3228b6 (styles: sylise the authentication form)
+=======
+    .sub-cont {
+        display: none;
+    }
+
+    .sign-up {
+        position: relative;
+        transform: none;
+        opacity: 1;
+        display: none;
+    }
+
+    .cont.s-signup .sign-in {
+        display: none;
+    }
+
+    .cont.s-signup .sign-up {
+        display: block;
+    }
+>>>>>>> 58842b1 (styles:  modify the auth page)
 }
 
 /* ===== Responsive ===== */
@@ -1789,6 +1996,9 @@ img {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 58842b1 (styles:  modify the auth page)
 
 /* Form Elements */
 .form h2 {
@@ -1798,6 +2008,7 @@ img {
     font-weight: 600;
 }
 
+<<<<<<< HEAD
 /* Sign Up Text Styling */
 .img-text.m-up {
     color: #000;
@@ -1819,6 +2030,8 @@ img {
     margin-top: 60px;
 }
 
+=======
+>>>>>>> 58842b1 (styles:  modify the auth page)
 .form label {
     display: block;
     width: 100%;
@@ -1931,6 +2144,7 @@ img {
 .form label:focus-within span {
     color: var(--bg-color);
 }
+<<<<<<< HEAD
 
 /* Post Feed Section */
 #postFeed {
@@ -2020,3 +2234,5 @@ img {
 }
 =======
 >>>>>>> f3228b6 (styles: sylise the authentication form)
+=======
+>>>>>>> 58842b1 (styles:  modify the auth page)
