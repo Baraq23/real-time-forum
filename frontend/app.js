@@ -174,6 +174,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     await renderCategories();
     setupAuthButtons();
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> f6e9c4f (feat: add profile instance; add trending post instance; add save post instance)
     setupMenuHandlers();
 });
 >>>>>>> 180d308 (Refactoring front end files, deleted unnecessary files)
@@ -1428,10 +1431,14 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 <<<<<<< HEAD
+<<<<<<< HEAD
 });
 <<<<<<< HEAD
 >>>>>>> 35eba35 (feat: add auth buttons , fix likes and dislike buttons)
 =======
+=======
+});
+>>>>>>> f6e9c4f (feat: add profile instance; add trending post instance; add save post instance)
 
 // Add this new function
 function setupMenuHandlers() {
@@ -1596,8 +1603,12 @@ function setupMenuHandlers() {
             }
         });
     });
+<<<<<<< HEAD
 }
 >>>>>>> eff523a (feat: add profile instance; add trending post instance; add save post instance)
 =======
 });
 >>>>>>> 5b96331 (feat: add auth buttons , fix likes and dislike buttons)
+=======
+}
+>>>>>>> f6e9c4f (feat: add profile instance; add trending post instance; add save post instance)
