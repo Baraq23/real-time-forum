@@ -123,8 +123,12 @@ func RegisterUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	err := json.NewDecoder(r.Body).Decode(&request)
 =======
 	// Parse multipart form data (e.g., image + text)
+<<<<<<< HEAD
 	err := r.ParseMultipartForm(5 << 20) // 5 MB max
 >>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
+=======
+	err := r.ParseMultipartForm(10 << 20) // 10 MB max
+>>>>>>> 922ae3a (chore: add log to print out errors. fix the image upload feature , increase size of auth data to 10 mb)
 	if err != nil {
 		utils.SendJSONError(w, "Error parsing form data", http.StatusBadRequest)
 		return
@@ -141,26 +145,63 @@ func RegisterUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 
 	// Handle avatar upload
 	var avatarURL string
+
 	file, handler, err := r.FormFile("avatar")
-	if err == nil {
+	if err != nil {
+		log.Printf("No avatar uploaded or failed to read: %v\n", err)
+		avatarURL = "/static/default.png"
+	} else {
 		defer file.Close()
-		avatarFilename := fmt.Sprintf("avatar_%d_%s", time.Now().UnixNano(), handler.Filename)
-		avatarPath := filepath.Join("static", avatarFilename)
+
+		// Ensure the static directory exists
+		staticDir := "static"
+		if _, err := os.Stat(staticDir); os.IsNotExist(err) {
+			if err := os.MkdirAll(staticDir, 0o755); err != nil {
+				utils.SendJSONError(w, "Failed to create static directory", http.StatusInternalServerError)
+				return
+			}
+		}
+
+		// Sanitize and build a safe filename
+		safeFilename := filepath.Base(handler.Filename)
+		avatarFilename := fmt.Sprintf("avatar_%d_%s", time.Now().UnixNano(), safeFilename)
+		avatarPath := filepath.Join(staticDir, avatarFilename)
+
+		// Create destination file
 		dst, err := os.Create(avatarPath)
 		if err != nil {
+			log.Printf("Error creating file: %v\n", err)
 			utils.SendJSONError(w, "Failed to save avatar", http.StatusInternalServerError)
 			return
 		}
 		defer dst.Close()
+
+		// Optionally check MIME type (optional and basic)
+		buf := make([]byte, 512)
+		_, err = file.Read(buf)
+		if err != nil {
+			utils.SendJSONError(w, "Error reading avatar data", http.StatusBadRequest)
+			return
+		}
+		filetype := http.DetectContentType(buf)
+		if filetype != "image/jpeg" && filetype != "image/png" && filetype != "image/gif" {
+			utils.SendJSONError(w, "Unsupported image format (use JPG, PNG, or GIF)", http.StatusBadRequest)
+			return
+		}
+
+		// Reset file pointer before copying
+		file.Seek(0, io.SeekStart)
+
+		// Save the file
 		_, err = io.Copy(dst, file)
 		if err != nil {
+			log.Printf("Error saving avatar: %v\n", err)
 			utils.SendJSONError(w, "Error saving avatar", http.StatusInternalServerError)
 			return
 		}
+
 		avatarURL = "/" + avatarPath
-	} else {
-		// Use default avatar if no image uploaded
-		avatarURL = "/static/default.png"
+		log.Printf("Avatar uploaded successfully: %s\n", avatarURL)
 	}
 
 	// Hash password
@@ -276,7 +317,11 @@ func LoginUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 
 func GetUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	userID, err := utils.GetUserIDFromSession(db, r)
+<<<<<<< HEAD
 	// log.Printf("errr: %v\n", err)
+=======
+	log.Printf("errr: %v\n", err)
+>>>>>>> 922ae3a (chore: add log to print out errors. fix the image upload feature , increase size of auth data to 10 mb)
 
 	if err != nil {
 		utils.SendJSONError(w, "Unauthorized1", http.StatusUnauthorized)
