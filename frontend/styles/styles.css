@@ -1703,6 +1703,7 @@ img {
 
 .auth-modal-content .img-text.m-up {
 <<<<<<< HEAD
+<<<<<<< HEAD
     transform: translateX(-50%) translateY(100%);
 }
 
@@ -1715,6 +1716,13 @@ img {
 .auth-modal-content .cont.s-signup .img-text.m-up {
     transform: translateX(0) translateY(-50%);
 >>>>>>> f3228b6 (styles: sylise the authentication form)
+=======
+    transform: translateX(-50%) translateY(100%);
+}
+
+.auth-modal-content .cont.s-signup .img-text.m-up {
+    transform: translateX(100%) translateY(-50%);
+>>>>>>> 80a0e68 (styles: stylise auth form, left navigator)
 }
 
 .auth-modal-content .img-text.m-in {
@@ -2009,6 +2017,9 @@ img {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 80a0e68 (styles: stylise auth form, left navigator)
 /* Sign Up Text Styling */
 .img-text.m-up {
     color: #000;
@@ -2030,8 +2041,11 @@ img {
     margin-top: 60px;
 }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 58842b1 (styles:  modify the auth page)
+=======
+>>>>>>> 80a0e68 (styles: stylise auth form, left navigator)
 .form label {
     display: block;
     width: 100%;
@@ -2234,6 +2248,7 @@ img {
     font-size: 1.1rem;
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 }
 =======
@@ -2242,3 +2257,7 @@ img {
 >>>>>>> 58842b1 (styles:  modify the auth page)
 =======
 >>>>>>> 0ec3f9c (feat: implement sidebar components. create profile instance, save post instance and trending posts instance)
+=======
+
+}
+>>>>>>> 80a0e68 (styles: stylise auth form, left navigator)
