@@ -110,7 +110,7 @@ let forumPosts;
  */
 >>>>>>> 0c0f724 (refactor: call components into app.js; remove rest of code to amke code more organised)
 
-import { App } from './components/core/App.js';
+import { App } from './components/core/App.mjs';
 
 <<<<<<< HEAD
 >>>>>>> 3b1b175 (WIP: feat: reply to comments ui design.)
