@@ -53,6 +53,25 @@ func CreatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	title := r.FormValue("title")
 	content := r.FormValue("content")
 
+	// Validate and sanitize post content
+	if err := utils.ValidatePostContent(title, content); err != nil {
+		utils.SendJSONError(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	// Sanitize title and content
+	sanitizedTitle, err := utils.ValidateAndSanitizeString(title, 200, "title")
+	if err != nil {
+		utils.SendJSONError(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	sanitizedContent, err := utils.ValidateAndSanitizeString(content, 10000, "content")
+	if err != nil {
+		utils.SendJSONError(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
 	// Get category names from the form
 	var categoryNames []string
 
@@ -165,8 +184,12 @@ func CreatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Create the post with categories
+<<<<<<< HEAD
 	post, err := sqlite.CreatePost(db, userID, categoryIDs, title, content, imageURL)
 >>>>>>> 85a9394 (adjust category ids in post creation and creating helper function to resolve category names to ids)
+=======
+	post, err := sqlite.CreatePost(db, userID, categoryIDs, sanitizedTitle, sanitizedContent, imageURL)
+>>>>>>> c8b9449 (security: Implement comprehensive SQL injection prevention measures)
 	if err != nil {
 		log.Println("Error creating post:", err)
 =======
