@@ -209,6 +209,15 @@ func GetPost(db *sql.DB, postID int) (models.Post, error) {
 		post.CategoryIDs = append(post.CategoryIDs, catID)
 	}
 
+	// Get category names
+	categoryNames, err := GetCategoryNamesByIDs(db, post.CategoryIDs)
+	if err != nil {
+		// Log error but don't fail the entire request
+		fmt.Printf("Warning: Failed to get category names for post %d: %v\n", post.ID, err)
+		categoryNames = []string{}
+	}
+	post.CategoryNames = categoryNames
+
 	return post, nil
 >>>>>>> e939ce6 (update: fetch post data inclusive of category ids)
 }
@@ -363,9 +372,17 @@ func GetPosts(db *sql.DB, page, limit int) ([]models.Post, error) {
 	}
 >>>>>>> f2dd843 (update: fetch posts data inclusive of category ids)
 
-	// Build final slice from postMap
+	// Build final slice from postMap and fetch category names
 	posts := make([]models.Post, 0, len(postMap))
 	for _, post := range postMap {
+		// Get category names for this post
+		categoryNames, err := GetCategoryNamesByIDs(db, post.CategoryIDs)
+		if err != nil {
+			// Log error but don't fail the entire request
+			fmt.Printf("Warning: Failed to get category names for post %d: %v\n", post.ID, err)
+			categoryNames = []string{}
+		}
+		post.CategoryNames = categoryNames
 		posts = append(posts, *post)
 	}
 
@@ -758,6 +775,39 @@ type Trend struct {
 >>>>>>> 6b85c40 (backend connection)
 =======
 >>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
+
+// GetCategoryNamesByIDs retrieves category names for given category IDs
+func GetCategoryNamesByIDs(db *sql.DB, categoryIDs []int) ([]string, error) {
+	if len(categoryIDs) == 0 {
+		return []string{}, nil
+	}
+
+	// Build query with placeholders
+	placeholders := make([]string, len(categoryIDs))
+	args := make([]interface{}, len(categoryIDs))
+	for i, id := range categoryIDs {
+		placeholders[i] = "?"
+		args[i] = id
+	}
+
+	query := fmt.Sprintf(`SELECT name FROM categories WHERE id IN (%s) ORDER BY name`, strings.Join(placeholders, ","))
+
+	rows, err := db.Query(query, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var names []string
+	for rows.Next() {
+		var name string
+		if err := rows.Scan(&name); err != nil {
+			return nil, err
+		}
+		names = append(names, name)
+	}
+	return names, nil
+}
 
 // UpdatePost updates an existing post's title and content
 func UpdatePost(db *sql.DB, postID int, title, content string) error {
