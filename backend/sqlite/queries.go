@@ -979,6 +979,15 @@ func ToggleLike(userID, postID, commentID int64, isLike bool) error {
 >>>>>>> c089525 (feat(sqlite): Implement database queries for users, posts, comments, and likes)
 }
 
+// DeleteAllUserSessions removes all sessions for a specific user
+// This enforces single session policy - only the most recent login persists
+func DeleteAllUserSessions(db *sql.DB, userID string) error {
+	_, err := db.Exec(`
+		DELETE FROM sessions WHERE user_id = ?
+	`, userID)
+	return err
+}
+
 func GetUserByID(db *sql.DB, userID string) (*models.User, error) {
 	var user models.User
 
