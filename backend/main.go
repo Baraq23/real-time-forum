@@ -58,6 +58,7 @@ func main() {
 <<<<<<< HEAD
 
 	// Initialize the database
+<<<<<<< HEAD
 =======
 >>>>>>> 6b85c40 (backend connection)
 =======
@@ -65,6 +66,13 @@ func main() {
 	// Initialize the database
 >>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	err := sqlite.InitializeDatabase("forum.db")
+=======
+	dbPath := os.Getenv("DB_PATH")
+	if dbPath == "" {
+		dbPath = "forum.db" // fallback default
+	}
+	err := sqlite.InitializeDatabase(dbPath)
+>>>>>>> 1b81024 (Fix Docker containerization issues)
 	if err != nil {
 		log.Fatalf("Failed to initialize database: %v", err)
 	}
