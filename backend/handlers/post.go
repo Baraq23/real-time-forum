@@ -156,6 +156,8 @@ func CreatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	file, header, err := r.FormFile("image")
 	if err == nil {
 		defer file.Close()
+
+		// Read the entire file into a buffer for size validation and content type checking
 		limitedReader := io.LimitReader(file, maxImageSize+1)
 		var buf bytes.Buffer
 		n, err := io.Copy(&buf, limitedReader)
@@ -166,11 +168,27 @@ func CreatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 		if n > maxImageSize {
 			http.Error(w, "Image exceeds 20MB limit", http.StatusBadRequest)
 			return
-		}	
+		}
+
+		// Validate image content type
+		contentType := http.DetectContentType(buf.Bytes())
+		if contentType != "image/jpeg" && contentType != "image/png" && contentType != "image/gif" && contentType != "image/webp" {
+			http.Error(w, "Unsupported image format (use JPG, PNG, GIF, or WebP)", http.StatusBadRequest)
+			return
+		}
+
+		// Create filename and path
 		ext := filepath.Ext(header.Filename)
 		filename := fmt.Sprintf("post_%s_%d%s", userID, time.Now().UnixNano(), ext)
 		dstPath := filepath.Join("static/pictures", filename)
 
+		// Ensure the directory exists
+		if err := os.MkdirAll(filepath.Dir(dstPath), 0755); err != nil {
+			http.Error(w, "Unable to create upload directory", http.StatusInternalServerError)
+			return
+		}
+
+		// Create destination file
 		dst, err := os.Create(dstPath)
 		if err != nil {
 			http.Error(w, "Unable to save image", http.StatusInternalServerError)
@@ -178,7 +196,8 @@ func CreatePost(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 		}
 		defer dst.Close()
 
-		if _, err := io.Copy(dst, file); err != nil {
+		// Write the buffer content to the file (not the original file reader)
+		if _, err := io.Copy(dst, &buf); err != nil {
 			http.Error(w, "Failed to write image", http.StatusInternalServerError)
 			return
 		}

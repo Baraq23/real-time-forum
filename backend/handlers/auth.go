@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"bytes"
 	"database/sql"
 	"encoding/json"
 <<<<<<< HEAD
@@ -92,6 +93,27 @@ func RegisterUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	} else {
 		defer file.Close()
 
+		// Read the entire file for validation and size checking
+		const maxAvatarSize = 5 << 20 // 5 MB limit for avatars
+		limitedReader := io.LimitReader(file, maxAvatarSize+1)
+		var buf bytes.Buffer
+		n, err := io.Copy(&buf, limitedReader)
+		if err != nil {
+			utils.SendJSONError(w, "Failed to read avatar", http.StatusInternalServerError)
+			return
+		}
+		if n > maxAvatarSize {
+			utils.SendJSONError(w, "Avatar exceeds 5MB limit", http.StatusBadRequest)
+			return
+		}
+
+		// Validate image content type
+		contentType := http.DetectContentType(buf.Bytes())
+		if contentType != "image/jpeg" && contentType != "image/png" && contentType != "image/gif" && contentType != "image/webp" {
+			utils.SendJSONError(w, "Unsupported image format (use JPG, PNG, GIF, or WebP)", http.StatusBadRequest)
+			return
+		}
+
 		// Ensure the static directory exists
 		staticDir := "static"
 		if _, err := os.Stat(staticDir); os.IsNotExist(err) {
@@ -115,24 +137,8 @@ func RegisterUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 		}
 		defer dst.Close()
 
-		// Optionally check MIME type (optional and basic)
-		buf := make([]byte, 512)
-		_, err = file.Read(buf)
-		if err != nil {
-			utils.SendJSONError(w, "Error reading avatar data", http.StatusBadRequest)
-			return
-		}
-		filetype := http.DetectContentType(buf)
-		if filetype != "image/jpeg" && filetype != "image/png" && filetype != "image/gif" {
-			utils.SendJSONError(w, "Unsupported image format (use JPG, PNG, or GIF)", http.StatusBadRequest)
-			return
-		}
-
-		// Reset file pointer before copying
-		file.Seek(0, io.SeekStart)
-
-		// Save the file
-		_, err = io.Copy(dst, file)
+		// Write the buffer content to the file
+		_, err = io.Copy(dst, &buf)
 		if err != nil {
 			log.Printf("Error saving avatar: %v\n", err)
 			utils.SendJSONError(w, "Error saving avatar", http.StatusInternalServerError)
