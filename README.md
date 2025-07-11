@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project involves creating a web forum that allows users to communicate by creating posts and comments, associating categories with posts, and liking/disliking content. The forum also provides filtering options for posts and ensures secure user authentication. The project is implemented using **SQLite** for the database, **Docker** for containerization, and **Go** for the backend. The frontend is built using plain HTML, CSS, and JavaScript without any frameworks.
+A modern web forum application that enables users to communicate through posts and comments, with category-based organization and interactive features like likes/dislikes. The forum includes advanced filtering options, secure user authentication, and a responsive user interface with structured notifications. Built with **SQLite** for data persistence, **Docker** for containerization, and **Go** for the backend API. The frontend uses vanilla HTML, CSS, and JavaScript with a modular component architecture.
 
 ---
 
@@ -10,9 +10,11 @@ This project involves creating a web forum that allows users to communicate by c
 
 ### 1. **User Authentication**
 
-- Users can register with a unique email, username, and password.
-- Passwords are encrypted using **bcrypt** before storing in the database.
-- Users can log in and maintain a session using cookies with expiration dates.
+- Secure user registration with unique email, username, and password validation.
+- Password encryption using **bcrypt** for enhanced security.
+- Session management with secure cookies and expiration handling.
+- Structured notification system for authentication feedback.
+- Enter key support for login and signup forms.
 
 ### 2. **Posts and Comments**
 
@@ -34,10 +36,19 @@ This project involves creating a web forum that allows users to communicate by c
   - Posts liked by the logged-in user.
 - Filtering by created and liked posts is only available for registered users.
 
-### 5. **Error Handling**
+### 5. **User Experience & Notifications**
 
-- The application handles website errors (e.g., 404, 500) and returns appropriate HTTP status codes.
-- Technical errors (e.g., database connection issues, invalid input) are handled gracefully.
+- Modern notification system replacing browser alerts with styled UI components.
+- Context-specific error messages with actionable guidance.
+- Toast notifications for success, error, warning, and info messages.
+- Confirmation dialogs and prompt modals for user interactions.
+- Responsive design with mobile-friendly interface.
+
+### 6. **Error Handling**
+
+- Comprehensive error handling for website errors (404, 500) with appropriate HTTP status codes.
+- Graceful handling of technical errors (database issues, invalid input).
+- User-friendly error messages with clear next steps.
 
 ---
 
@@ -56,12 +67,15 @@ This project involves creating a web forum that allows users to communicate by c
 
 ### 3. **Frontend**
 
-- The frontend is built using plain HTML, CSS, and JavaScript (no frameworks like React, Angular, or Vue).
-- The interface includes:
-  - Registration and login forms.
-  - Pages for creating and viewing posts and comments.
-  - Functionality for liking/disliking posts and comments.
-  - Filtering options for posts.
+- Modern frontend built with vanilla HTML, CSS, and JavaScript using modular component architecture.
+- Features include:
+  - Responsive registration and login forms with Enter key support.
+  - Interactive post creation and viewing with real-time feedback.
+  - Comprehensive commenting system with threaded replies.
+  - Like/dislike functionality with immediate visual feedback.
+  - Advanced filtering options (categories, user posts, liked posts).
+  - Structured notification system replacing browser alerts.
+  - Mobile-responsive design with touch-friendly interface.
 
 ### 4. **Docker**
 
@@ -118,13 +132,40 @@ forum/
 │       └── response_utils_test.go 
 ├── frontend/
 │   ├── index.html            # Main HTML file
-│   ├── app.js                # Main JavaScript file for frontend logic
-│   ├── components/           # Reusable components
-│   │   ├── auth.js           # Authentication logic (login, register)
-│   │   └── post.js           # Post-related logic (display, create, like/dislike)
-│   ├── styles/               # CSS files (optional)
+│   ├── app.mjs               # Main JavaScript entry point
+│   ├── components/           # Modular component architecture
+│   │   ├── auth/             # Authentication components
+│   │   │   ├── AuthManager.mjs
+│   │   │   └── AuthModal.mjs
+│   │   ├── posts/            # Post-related components
+│   │   │   ├── PostManager.mjs
+│   │   │   ├── PostForm.mjs
+│   │   │   └── PostCard.mjs
+│   │   ├── comments/         # Comment system
+│   │   │   └── CommentManager.mjs
+│   │   ├── notifications/    # Notification system
+│   │   │   └── NotificationManager.mjs
+│   │   ├── navigation/       # Navigation components
+│   │   │   ├── NavManager.mjs
+│   │   │   └── MobileNavManager.mjs
+│   │   ├── reactions/        # Like/dislike functionality
+│   │   │   └── ReactionManager.mjs
+│   │   ├── categories/       # Category management
+│   │   │   └── CategoryManager.mjs
+│   │   ├── router/           # Client-side routing
+│   │   │   └── Router.mjs
+│   │   ├── views/            # Page views
+│   │   │   ├── HomeView.mjs
+│   │   │   ├── PostDetailView.mjs
+│   │   │   ├── ProfileView.mjs
+│   │   │   └── TrendingView.mjs
+│   │   └── utils/            # Utility functions
+│   │       ├── ApiUtils.mjs
+│   │       ├── TimeUtils.mjs
+│   │       └── ValidationUtils.mjs
+│   ├── styles/               # CSS styling
 │   │   └── styles.css
-│   └── assets/               # Static assets (images, icons, etc.)
+│   └── static/               # Static assets (images, icons, etc.)
 ├── Dockerfile                # Dockerfile for containerizing the backend
 ├── docker-compose.yml        # Docker Compose file for multi-container setup
 ├── docker-compose.serve.yml # Docker Compose file for multi-container setup during develop
@@ -134,6 +175,24 @@ forum/
 ├── test-docker.sh            # Testing Docker containerization setup.
 └── README.md                 # Project documentation
 ```
+
+---
+
+## Key Features
+
+### Modern User Interface
+
+- **Structured Notification System**: Custom toast notifications, modals, and alerts replace browser popups
+- **Context-Specific Error Messages**: Clear, actionable feedback for different scenarios
+- **Responsive Design**: Mobile-friendly interface with touch-optimized interactions
+- **Enter Key Support**: Standard form submission behavior for login and signup
+
+### Enhanced User Experience
+
+- **Real-time Feedback**: Immediate visual responses to user actions
+- **Progressive Disclosure**: Layered information presentation for better usability
+- **Accessibility**: Keyboard navigation, focus management, and screen reader support
+- **Intuitive Navigation**: Clean, organized interface with clear visual hierarchy
 
 ---
 
@@ -162,6 +221,7 @@ forum/
 3. Access the application:
    - Frontend: Open `http://localhost:8080` in your browser.
    - Backend API: Access endpoints at `http://localhost:8080/api`.
+   - API Documentation: See `backend/README.md` for detailed endpoint documentation.
 
 4. (Optional) Run the backend locally:
    - Navigate to the `backend` directory:
@@ -178,37 +238,6 @@ forum/
 
 ---
 
-## API Endpoints
-
-### Authentication
-
-- **POST /api/register**: Register a new user.
-- **POST /api/login**: Log in and create a session.
-- **POST /api/logout**: Log out and clear the session.
-
-### Posts
-
-- **GET /api/posts**: Get all posts (filterable by category, user, or liked posts).
-- **POST /api/posts**: Create a new post.
-- **GET /api/posts/{id}**: Get a specific post by ID.
-- **PUT /api/posts/{id}**: Update a post (only by the author).
-- **DELETE /api/posts/{id}**: Delete a post (only by the author).
-
-### Comments
-
-- **GET /api/posts/{postId}/comments**: Get all comments for a post.
-- **POST /api/posts/{postId}/comments**: Add a comment to a post.
-- **DELETE /api/comments/{id}**: Delete a comment (only by the author).
-
-### Likes/Dislikes
-
-- **POST /api/posts/{id}/like**: Like a post.
-- **POST /api/posts/{id}/dislike**: Dislike a post.
-- **POST /api/comments/{id}/like**: Like a comment.
-- **POST /api/comments/{id}/dislike**: Dislike a comment.
-
----
-
 ## Testing
 
 - Run unit tests for the backend:
@@ -221,13 +250,12 @@ forum/
 ---
 
 ## Authors
+
 - [Barrack Otieno](http://www.github.com/baraq23)
 - [Hezborn Shikuku](http://www.github.com/Mania124)
 - [Otieno Ragwel](http://www.github.com/Oragwel)
 - [Moffat Mokwa](https://learn.zone01kisumu.ke/git/mmoffat)
 - [Samuel Omulo](http://www.github.com/Somulo1)
-
-
 
 ---
 
