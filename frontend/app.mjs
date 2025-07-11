@@ -621,8 +621,12 @@ document.addEventListener("click", async (event) => {
         }
 =======
         console.error('Failed to initialize Forum Application:', error);
+<<<<<<< HEAD
         alert('Failed to load the application. Please refresh the page.');
 >>>>>>> 0c0f724 (refactor: call components into app.js; remove rest of code to amke code more organised)
+=======
+        showInitializationError('Failed to load the application. Please refresh the page.');
+>>>>>>> 1077db2 (feat: Replace browser alerts with structured notification system)
     }
 });
 <<<<<<< HEAD
