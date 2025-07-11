@@ -1,14 +1,27 @@
 
-# Forum Backend
+# Forum Backend - Image Upload
 
-This is the backend for the Forum application. It provides APIs for handling user authentication, posts, comments, categories, likes, and more. The backend is built using Go and SQLite.
+This is the backend API for the Forum application with image upload capabilities. It provides RESTful APIs for handling user authentication, posts with image attachments, comments, categories, reactions (likes/dislikes), and more. The backend is built using Go with SQLite for data persistence and includes secure file upload functionality.
 
 ## Table of Contents
 
+- [Features](#features)
 - [API Endpoints](#api-endpoints)
 - [Setup Instructions](#setup-instructions)
-- [Docker](#docker-setup)
+- [Docker Setup](#docker-setup)
 - [Makefile](#makefile)
+- [Testing](#testing)
+
+## Features
+
+- **User Authentication**: Secure registration, login, and session management
+- **Image Upload**: Support for image attachments in posts with file validation
+- **Post Management**: Create, read, update, and delete posts with categories
+- **Comment System**: Threaded comments with full CRUD operations
+- **Reaction System**: Like and dislike functionality for posts and comments
+- **Category Management**: Organize posts with multiple categories
+- **File Handling**: Secure file upload and serving with proper validation
+- **Session Security**: Cookie-based authentication with secure session handling
 
 ## API Endpoints
 

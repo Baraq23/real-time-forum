@@ -1,157 +1,253 @@
-# Forum Frontend Documentation
+# Forum Frontend Documentation - Image Upload
 
 ## Table of Contents
 
 1. [Project Overview](#project-overview)
-2. [Project Structure](#project-structure)
-3. [Components](#components)
-4. [Configuration](#configuration)
-5. [Authentication Flow](#authentication-flow)
-6. [State Management](#state-management)
+2. [Key Features](#key-features)
+3. [Project Structure](#project-structure)
+4. [Components](#components)
+5. [Notification System](#notification-system)
+6. [Authentication Flow](#authentication-flow)
 7. [API Interactions](#api-interactions)
 8. [Running the Frontend](#running-the-frontend)
-9. [Deployment](#deployment)
+9. [Development](#development)
 
 ## Project Overview
 
-This is a modern, single-page web application for a forum platform. The frontend is built using vanilla JavaScript and provides a responsive, interactive user experience for forum interactions.
+This is a modern, single-page web application for a forum platform with image upload capabilities. The frontend is built using vanilla JavaScript with a modular component architecture, providing a responsive, interactive user experience with structured notifications and enhanced UX features.
+
+## Key Features
+
+### Modern User Interface
+
+- **Structured Notification System**: Custom toast notifications, modals, and alerts replace browser popups
+- **Context-Specific Error Messages**: Clear, actionable feedback for different scenarios
+- **Responsive Design**: Mobile-friendly interface with touch-optimized interactions
+- **Enter Key Support**: Standard form submission behavior for login and signup
+
+### Enhanced User Experience
+
+- **Real-time Feedback**: Immediate visual responses to user actions
+- **Progressive Disclosure**: Layered information presentation for better usability
+- **Accessibility**: Keyboard navigation, focus management, and screen reader support
+- **Intuitive Navigation**: Clean, organized interface with clear visual hierarchy
+
+### Technical Features
+
+- **Modular Architecture**: Component-based structure for maintainability
+- **Client-side Routing**: Smooth navigation without page reloads
+- **Image Upload Support**: Drag-and-drop file uploads with validation
+- **Session Management**: Secure authentication with proper state handling
 
 ## Project Structure
 
+```text
+frontend/
+├── index.html                # Main HTML file
+├── app.mjs                   # Main JavaScript entry point
+├── components/               # Modular component architecture
+│   ├── auth/                 # Authentication components
+│   │   ├── AuthManager.mjs   # User authentication logic
+│   │   └── AuthModal.mjs     # Login/signup modal interface
+│   ├── posts/                # Post-related components
+│   │   ├── PostManager.mjs   # Post data management
+│   │   ├── PostForm.mjs      # Post creation form
+│   │   └── PostCard.mjs      # Individual post display
+│   ├── comments/             # Comment system
+│   │   └── CommentManager.mjs # Comment functionality
+│   ├── notifications/        # Notification system
+│   │   ├── NotificationManager.mjs # Toast and modal notifications
+│   │   └── NotificationTester.mjs  # Testing utilities
+│   ├── navigation/           # Navigation components
+│   │   ├── NavManager.mjs    # Main navigation
+│   │   └── MobileNavManager.mjs # Mobile navigation
+│   ├── reactions/            # Like/dislike functionality
+│   │   └── ReactionManager.mjs
+│   ├── categories/           # Category management
+│   │   └── CategoryManager.mjs
+│   ├── router/               # Client-side routing
+│   │   └── Router.mjs
+│   ├── views/                # Page views
+│   │   ├── HomeView.mjs      # Home page
+│   │   ├── PostDetailView.mjs # Individual post view
+│   │   ├── ProfileView.mjs   # User profile
+│   │   └── TrendingView.mjs  # Trending content
+│   ├── core/                 # Core application
+│   │   └── App.mjs           # Main application controller
+│   └── utils/                # Utility functions
+│       ├── ApiUtils.mjs      # API communication
+│       ├── TimeUtils.mjs     # Time formatting
+│       └── ValidationUtils.mjs # Form validation
+├── styles/                   # CSS styling
+│   └── styles.css           # Main stylesheet
+└── static/                  # Static assets
+    └── uploads/             # User uploaded images
+```
+
 ## Components
 
-### Authentication Manager ([auth.js](./components/auth.js))
+### Authentication System
 
-- Handles user authentication processes.
-- Methods:
-  - **[checkAuth()](./components/auth.js#L15)**: Verifies user authentication status by checking if a valid JWT token is stored in `localStorage`. If the token is present, it sends a request to the server to verify the token's validity and retrieves the current user's information.
-  - **[handleLogin()](./components/auth.js#L36)**: Processes user login by sending the email and password to the server. If the login is successful, it stores the returned JWT token in `localStorage`, updates the current user state, and renders the authenticated UI. If it fails, it alerts the user with an error message.
-  - **[handleRegister()](./components/auth.js#L63)**: Processes user registration by collecting user data (username, email, password, avatar) and sending it to the server. Upon successful registration, it stores the JWT token and user information, updates the UI, and reloads the page. If registration fails, it alerts the user.
-  - **[logout()](./components/auth.js#L94)**: Logs out the current user by clearing the user state, removing the JWT token from `localStorage`, and deleting the user cookie. It then renders the authentication buttons for unauthenticated users and reloads the page.
-  - **[renderAuthButtons()](./components/auth.js#L107)**: Dynamically renders the authentication buttons based on the current user's authentication state. If the user is logged in, it displays a welcome message and a logout button. If not, it shows the login and register buttons.
-  - **[showLoginForm()](./components/auth.js#L124)**: Displays the login form in a modal.
-  - **[showRegisterForm()](./components/auth.js#L136)**: Displays the registration form in a modal.
+#### AuthManager ([components/auth/AuthManager.mjs](./components/auth/AuthManager.mjs))
 
-### Post Manager ([post.js](./components/post.js))
+- Handles core authentication logic and session management
+- Key methods:
+  - `login(email, password)`: Authenticates user with server
+  - `register(formData)`: Registers new user with avatar support
+  - `logout()`: Clears session and user state
+  - `getCurrentUser()`: Returns current authenticated user
+  - `validateRegistrationData()`: Client-side form validation
 
-- Manages post-related operations.
-- Key Functionalities:
-  - **[fetchPosts()](./components/post.js#L10)**: Retrieves posts from the server.
-  - **[createPost()](./components/post.js#L30)**: Sends a new post to the server for creation.
-  - **[filterBySearch()](./components/post.js#L50)**: Filters posts based on a search query.
-  - **[resetFilter()](./components/post.js#L70)**: Resets the post filter to show all posts.
-  - **[handlePostInteraction()](./components/post.js#L90)**: Manages interactions such as liking or commenting on posts.
+#### AuthModal ([components/auth/AuthModal.mjs](./components/auth/AuthModal.mjs))
 
-### Category Manager ([category.js](./components/category.js))
-
-- Handles category-related operations.
-- Responsibilities:
-  - **[fetchCategories()](./components/category.js#L10)**: Retrieves categories from the server.
-  - **[filterPostsByCategory()](./components/category.js#L30)**: Filters posts based on the selected category.
-
-### Profile Manager ([profile.js](./components/profile.js))
-
-- Manages user profile interactions.
+- Manages authentication UI and user interactions
 - Features:
-  - **[fetchUserProfile()](./components/profile.js#L10)**: Retrieves the current user's profile information.
-  - **[updateProfile()](./components/profile.js#L30)**: Sends updated profile information to the server.
-  - **[displayProfile()](./components/profile.js#L50)**: Renders the user's profile information in the UI.
+  - Modal-based login and signup forms
+  - Enter key support for form submission
+  - Structured notification feedback
+  - Avatar upload with drag-and-drop support
+  - Real-time form validation
 
-### Trending Manager ([trending.js](./components/trending.js))
+### Post Management System
 
-- Manages trending content.
-- Responsibilities:
-  - **[fetchTrendingPosts()](./components/trending.js#L10)**: Retrieves trending posts from the server.
-  - **[displayTrendingPosts()](./components/trending.js#L30)**: Renders trending posts in the UI.
+#### PostManager ([components/posts/PostManager.mjs](./components/posts/PostManager.mjs))
 
-### Story Manager ([story.js](./components/story.js))
+- Handles post data operations and state management
+- Key functionalities:
+  - `fetchPosts()`: Retrieves posts with filtering options
+  - `createPost()`: Creates new posts with image upload
+  - `updatePost()`: Modifies existing posts
+  - `deletePost()`: Removes posts with confirmation
 
-- Manages story-related features.
-- Responsibilities:
-  - **[fetchStories()](./components/story.js#L10)**: Retrieves stories from the server.
-  - **[createStory()](./components/story.js#L30)**: Sends a new story to the server for creation.
-  - **[displayStories()](./components/story.js#L50)**: Renders stories in the UI.
+#### PostForm ([components/posts/PostForm.mjs](./components/posts/PostForm.mjs))
 
-### Navigation Manager ([navigation.js](./components/navigation.js))
+- Manages post creation interface
+- Features:
+  - Rich text content editing
+  - Image upload with drag-and-drop
+  - Category selection
+  - Real-time validation with notifications
 
-- Manages navigation and routing within the application.
-- Responsibilities:
-  - **[init()](./components/navigation.js#L10)**: Initializes navigation settings and event listeners.
-  - **[loadPage()](./components/navigation.js#L30)**: Loads the appropriate page based on user interaction.
+#### PostCard ([components/posts/PostCard.mjs](./components/posts/PostCard.mjs))
 
-## Configuration
+- Displays individual posts in feed
+- Includes reaction buttons, sharing, and navigation to detail view
 
-### API Configuration ([config.mjs](./config.mjs))
+## Notification System
 
+### NotificationManager ([components/notifications/NotificationManager.mjs](./components/notifications/NotificationManager.mjs))
+
+The notification system replaces browser alerts with structured, accessible UI components:
+
+#### Toast Notifications
+- **Success**: Green notifications for successful actions
+- **Error**: Red notifications for errors with specific guidance
+- **Warning**: Orange notifications for validation issues
+- **Info**: Blue notifications for general information
+
+#### Modal Dialogs
+- **Alert**: Replaces `alert()` with styled modal
+- **Confirm**: Replaces `confirm()` with custom confirmation dialog
+- **Prompt**: Replaces `prompt()` with styled input modal
+
+#### Features
+- **Context-specific messages**: Different messages for different scenarios
+- **Progressive disclosure**: Main message followed by helpful suggestions
+- **Accessibility**: Keyboard navigation and screen reader support
+- **Mobile responsive**: Optimized for touch devices
+- **Auto-dismiss**: Configurable timeout for toast notifications
+
+#### Usage Examples
 ```javascript
-export const API_BASE_URL = 'http://localhost:8080/api';
-export const APP_CONFIG = {
-    MAX_POST_LENGTH: 500,
-    DEFAULT_AVATAR: '/assets/default-avatar.png',
-    PAGINATION_LIMIT: 10
-};
+// Show success notification
+notificationManager.success('Post created successfully!');
 
-  ```
+// Show error with suggestion
+notificationManager.error('Invalid credentials');
+setTimeout(() => {
+    notificationManager.info('Don\'t have an account? Sign up!');
+}, 2000);
+
+// Show confirmation dialog
+const confirmed = await notificationManager.showConfirm(
+    'Are you sure you want to delete this post?',
+    'Confirm Deletion'
+);
+```
+
+### Category Management
+
+#### CategoryManager ([components/categories/CategoryManager.mjs](./components/categories/CategoryManager.mjs))
+
+- Handles category-related operations and filtering
+- Responsibilities:
+  - `fetchCategories()`: Retrieves available categories
+  - `filterPostsByCategory()`: Filters posts by selected category
+  - `createCategory()`: Creates new categories
+
+### Other Core Components
+
+#### CommentManager ([components/comments/CommentManager.mjs](./components/comments/CommentManager.mjs))
+- Handles comment creation, display, and threading
+- Supports nested replies and real-time updates
+
+#### ReactionManager ([components/reactions/ReactionManager.mjs](./components/reactions/ReactionManager.mjs))
+- Manages like/dislike functionality for posts and comments
+- Provides immediate visual feedback
+
+#### Router ([components/router/Router.mjs](./components/router/Router.mjs))
+- Client-side routing for single-page application behavior
+- Handles navigation without page reloads
+
+#### NavManager ([components/navigation/NavManager.mjs](./components/navigation/NavManager.mjs))
+- Manages main navigation and user authentication state
+- Responsive design with mobile navigation support
 
 ## Authentication Flow
 
-The authentication flow is a critical part of the application, allowing users to securely log in, register, and manage their sessions. The flow involves the following steps:
+The application uses a secure, session-based authentication system:
 
-1. **User Interaction**:
-   - Users can click on the "Login" or "Register" buttons in the navigation bar. This triggers the display of the authentication modal.
+1. **User Registration/Login**:
+   - Users interact with the AuthModal component
+   - Forms include Enter key support for better UX
+   - Real-time validation with structured notifications
 
-2. **Form Submission**:
-   - When a user submits the login or registration form, the corresponding handler method (`handleLogin` or `handleRegister`) is invoked.
+2. **Session Management**:
+   - Cookie-based authentication with secure session handling
+   - Automatic session verification on page load
+   - Graceful handling of expired sessions
 
-3. **Server Communication**:
-   - The application sends a request to the backend API:
-     - **Login**: Sends the user's email and password to the `/auth/login` endpoint.
-     - **Register**: Sends the user's details to the `/auth/register` endpoint.
-
-4. **Response Handling**:
-   - If the server responds with a successful authentication (HTTP 200), the application:
-     - Stores the JWT token in `localStorage`.
-     - Updates the current user state.
-     - Renders the authenticated UI.
-   - If authentication fails, an error message is displayed to the user.
-
-5. **Session Management**:
-   - The application checks the user's authentication status on page load using the `checkAuth` method, which verifies the token's validity by calling the `/auth/verify` endpoint.
-
-## State Management
-
-State management is essential for maintaining the application's responsiveness and user experience. The frontend uses the following strategies for state management:
-
-- **Local Storage**:
-  - The application stores the JWT token in `localStorage` to persist the user's authentication state across page reloads. This allows the user to remain logged in until they explicitly log out.
-
-- **Cookies**:
-  - User data (such as profile information) is stored in cookies with an expiration date, allowing for easy access and management of user sessions.
-
-- **In-Memory State**:
-  - The application maintains an in-memory state for the current user and other dynamic data (like posts and categories) to provide a seamless user experience without constant server requests.
+3. **User Feedback**:
+   - Context-specific error messages for different scenarios
+   - Success notifications for completed actions
+   - Progressive disclosure of helpful information
 
 ## API Interactions
 
-The frontend interacts with the backend API to perform various operations. Here are the key API interactions:
+The frontend communicates with the backend through the ApiUtils module, which provides:
 
-- **Authentication Endpoints**:
-  - **POST `/auth/login`**: Authenticates the user and returns a JWT token.
-  - **POST `/auth/register`**: Registers a new user and returns a JWT token.
-  - **GET `/auth/verify`**: Verifies the JWT token's validity.
+### Core Features
+- **Centralized API communication**: Single point for all HTTP requests
+- **Error handling**: Context-specific error messages with user guidance
+- **Authentication**: Automatic session management
+- **File uploads**: Support for image uploads with validation
 
-- **Post Management Endpoints**:
-  - **GET `/posts`**: Retrieves a list of posts.
-  - **POST `/posts/create`**: Creates a new post.
-  - **GET `/posts/search`**: Searches for posts based on a query.
+### Key API Endpoints Used
+- **Authentication**: `/api/login`, `/api/register`, `/api/logout`
+- **Posts**: `/api/posts`, `/api/posts/create` (with image upload)
+- **Comments**: `/api/comments/create`, `/api/comments/get`
+- **Reactions**: `/api/likes/toggle`, `/api/likes/reactions`
+- **Categories**: `/api/categories`
+- **Files**: `/api/files/{filename}` for image serving
 
-- **Category Management Endpoints**:
-  - **GET `/categories`**: Retrieves a list of categories.
-  - **GET `/categories/{id}`**: Fetches posts associated with a specific category.
+### Error Handling
+The ApiUtils module provides enhanced error handling with:
+- HTTP status code interpretation (401, 403, 404, 500, etc.)
+- Context-specific error messages
+- Integration with the notification system
+- Automatic retry suggestions for network issues
 
-- **Profile Management Endpoints**:
-  - **GET `/profile`**: Retrieves the current user's profile information.
-  - **PUT `/profile`**: Updates the user's profile information.
+For detailed API documentation, see [backend/README.md](../backend/README.md).
 
 ## Running the Frontend
 
@@ -195,6 +291,23 @@ To run the frontend of the forum application, ensure you are in the `frontend` d
 
    - **Access the Application**: Open your web browser and go to the URL specified in your script (usually `http://localhost:8000` or similar).
 
+## Development
+
+### Code Organization
+- **Modular Architecture**: Each component is self-contained with clear responsibilities
+- **ES6 Modules**: Modern JavaScript module system for better organization
+- **Separation of Concerns**: UI, logic, and data handling are properly separated
+
+### Development Tools
+- **Browser DevTools**: Use for debugging and performance analysis
+- **Console Testing**: Notification system includes testing utilities
+- **Live Reload**: Use tools like `live-server` for automatic page refresh during development
+
+### Best Practices
+- **Component Isolation**: Each component manages its own state and dependencies
+- **Error Handling**: Comprehensive error handling with user-friendly messages
+- **Accessibility**: Keyboard navigation and screen reader support
+- **Performance**: Efficient DOM manipulation and event handling
 
 ## Deployment
 
