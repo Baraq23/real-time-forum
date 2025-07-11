@@ -140,17 +140,20 @@ frontend/
 The notification system replaces browser alerts with structured, accessible UI components:
 
 #### Toast Notifications
+
 - **Success**: Green notifications for successful actions
 - **Error**: Red notifications for errors with specific guidance
 - **Warning**: Orange notifications for validation issues
 - **Info**: Blue notifications for general information
 
 #### Modal Dialogs
+
 - **Alert**: Replaces `alert()` with styled modal
 - **Confirm**: Replaces `confirm()` with custom confirmation dialog
 - **Prompt**: Replaces `prompt()` with styled input modal
 
 #### Features
+
 - **Context-specific messages**: Different messages for different scenarios
 - **Progressive disclosure**: Main message followed by helpful suggestions
 - **Accessibility**: Keyboard navigation and screen reader support
@@ -158,6 +161,7 @@ The notification system replaces browser alerts with structured, accessible UI c
 - **Auto-dismiss**: Configurable timeout for toast notifications
 
 #### Usage Examples
+
 ```javascript
 // Show success notification
 notificationManager.success('Post created successfully!');
@@ -188,18 +192,22 @@ const confirmed = await notificationManager.showConfirm(
 ### Other Core Components
 
 #### CommentManager ([components/comments/CommentManager.mjs](./components/comments/CommentManager.mjs))
+
 - Handles comment creation, display, and threading
 - Supports nested replies and real-time updates
 
 #### ReactionManager ([components/reactions/ReactionManager.mjs](./components/reactions/ReactionManager.mjs))
+
 - Manages like/dislike functionality for posts and comments
 - Provides immediate visual feedback
 
 #### Router ([components/router/Router.mjs](./components/router/Router.mjs))
+
 - Client-side routing for single-page application behavior
 - Handles navigation without page reloads
 
 #### NavManager ([components/navigation/NavManager.mjs](./components/navigation/NavManager.mjs))
+
 - Manages main navigation and user authentication state
 - Responsive design with mobile navigation support
 
@@ -227,12 +235,14 @@ The application uses a secure, session-based authentication system:
 The frontend communicates with the backend through the ApiUtils module, which provides:
 
 ### Core Features
+
 - **Centralized API communication**: Single point for all HTTP requests
 - **Error handling**: Context-specific error messages with user guidance
 - **Authentication**: Automatic session management
 - **File uploads**: Support for image uploads with validation
 
 ### Key API Endpoints Used
+
 - **Authentication**: `/api/login`, `/api/register`, `/api/logout`
 - **Posts**: `/api/posts`, `/api/posts/create` (with image upload)
 - **Comments**: `/api/comments/create`, `/api/comments/get`
@@ -241,7 +251,9 @@ The frontend communicates with the backend through the ApiUtils module, which pr
 - **Files**: `/api/files/{filename}` for image serving
 
 ### Error Handling
+
 The ApiUtils module provides enhanced error handling with:
+
 - HTTP status code interpretation (401, 403, 404, 500, etc.)
 - Context-specific error messages
 - Integration with the notification system
@@ -294,16 +306,19 @@ To run the frontend of the forum application, ensure you are in the `frontend` d
 ## Development
 
 ### Code Organization
+
 - **Modular Architecture**: Each component is self-contained with clear responsibilities
 - **ES6 Modules**: Modern JavaScript module system for better organization
 - **Separation of Concerns**: UI, logic, and data handling are properly separated
 
 ### Development Tools
+
 - **Browser DevTools**: Use for debugging and performance analysis
 - **Console Testing**: Notification system includes testing utilities
 - **Live Reload**: Use tools like `live-server` for automatic page refresh during development
 
 ### Best Practices
+
 - **Component Isolation**: Each component manages its own state and dependencies
 - **Error Handling**: Comprehensive error handling with user-friendly messages
 - **Accessibility**: Keyboard navigation and screen reader support
