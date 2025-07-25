@@ -37,49 +37,13 @@ func CreateComment(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Validate user session
-<<<<<<< HEAD
-<<<<<<< HEAD
 	userID, ok := RequireAuth(db, w, r)
-<<<<<<< HEAD
-	if !ok || userID == 0 {
-=======
-	userID, err := utils.GetUserIDFromSession(db, r)
-	if err != nil || userID == 0 {
->>>>>>> 6b85c40 (backend connection)
-=======
-	userID, ok := RequireAuth(db, w, r)
-	if !ok || userID == 0 {
->>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
-=======
 	if !ok || userID == "" {
->>>>>>> cb4cc44 (updating the correct data type in checks for user id)
 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
 	comment.UserID = userID
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-	comm, err := sqlite.CreateComment(db, comment.UserID, comment.PostID, comment.Content)
-=======
-	err = sqlite.CreateComment(db, comment.UserID, comment.PostID, comment.Content)
->>>>>>> 6b85c40 (backend connection)
-=======
-	comm, err := sqlite.CreateComment(db, comment.UserID, comment.PostID, comment.Content)
->>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
-=======
-	// Ensure at least one of post_id or parent_comment_id is present
-	if comment.PostID == nil && comment.ParentCommentID == nil {
-		http.Error(w, "Missing post_id or parent_comment_id", http.StatusBadRequest)
-		return
-	}
-
-	// Create the comment (reply or top-level)
-	comm, err := sqlite.CreateComment(db, comment.UserID, comment.PostID, comment.ParentCommentID, comment.Content)
->>>>>>> f2fa4b8 (updating querrise and handlers to accommodate replies)
-=======
 	// Validate input: post_id must be set for a top-level comment
 	if comment.PostID == 0 {
 		http.Error(w, "Missing post_id", http.StatusBadRequest)
@@ -87,26 +51,13 @@ func CreateComment(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Create top-level comment
-<<<<<<< HEAD
-	comm, err := sqlite.CreateComment(db, comment.UserID, comment.PostID, comment.Content)
->>>>>>> 4749142 (handlers for creating both replies and comments)
-=======
 	comm, err := sqlite.CreateComment(db, comment.UserID, comment.PostID, sanitizedContent)
->>>>>>> c8b9449 (security: Implement comprehensive SQL injection prevention measures)
 	if err != nil {
 		utils.SendJSONError(w, "Failed to create comment", http.StatusInternalServerError)
 		return
 	}
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 	utils.SendJSONResponse(w, comm, http.StatusCreated)
-=======
-	utils.SendJSONResponse(w, comment, http.StatusCreated)
->>>>>>> 6b85c40 (backend connection)
-=======
-	utils.SendJSONResponse(w, comm, http.StatusCreated)
->>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 }
 
 func CreateReplComment(db *sql.DB, w http.ResponseWriter, r *http.Request) {

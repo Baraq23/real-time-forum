@@ -4,22 +4,12 @@ import (
 	"bytes"
 	"database/sql"
 	"encoding/json"
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	"fmt"
 	"io"
 	"log"
 	"net/http"
 	"os"
 	"path/filepath"
-<<<<<<< HEAD
-=======
-	"net/http"
->>>>>>> 6b85c40 (backend connection)
-=======
->>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	"time"
 
 	"forum/models"
@@ -33,8 +23,6 @@ func RegisterUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 	// Parse multipart form data (e.g., image + text)
 	err := r.ParseMultipartForm(10 << 20) // 10 MB max
 	if err != nil {
@@ -151,124 +139,13 @@ func RegisterUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 
 	// Hash password
 	hashedPassword, err := utils.HashPassword(password)
-=======
-	// Temporary struct for decoding JSON
-	var request struct {
-		Username string `json:"username"`
-		Email    string `json:"email"`
-		Password string `json:"password"`
-	}
-
-	err := json.NewDecoder(r.Body).Decode(&request)
-=======
-	// Parse multipart form data (e.g., image + text)
-<<<<<<< HEAD
-	err := r.ParseMultipartForm(5 << 20) // 5 MB max
->>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
-=======
-	err := r.ParseMultipartForm(10 << 20) // 10 MB max
->>>>>>> 922ae3a (chore: add log to print out errors. fix the image upload feature , increase size of auth data to 10 mb)
-	if err != nil {
-		utils.SendJSONError(w, "Error parsing form data", http.StatusBadRequest)
-		return
-	}
-
-	username := r.FormValue("username")
-	email := r.FormValue("email")
-	password := r.FormValue("password")
-
-	if username == "" || email == "" || password == "" {
-		utils.SendJSONError(w, "Missing required fields", http.StatusBadRequest)
-		return
-	}
-
-	// Handle avatar upload
-	var avatarURL string
-
-	file, handler, err := r.FormFile("avatar")
-	if err != nil {
-		log.Printf("No avatar uploaded or failed to read: %v\n", err)
-		avatarURL = "/static/default.png"
-	} else {
-		defer file.Close()
-
-		// Ensure the static directory exists
-		staticDir := "static"
-		if _, err := os.Stat(staticDir); os.IsNotExist(err) {
-			if err := os.MkdirAll(staticDir, 0o755); err != nil {
-				utils.SendJSONError(w, "Failed to create static directory", http.StatusInternalServerError)
-				return
-			}
-		}
-
-		// Sanitize and build a safe filename
-		safeFilename := filepath.Base(handler.Filename)
-		avatarFilename := fmt.Sprintf("avatar_%d_%s", time.Now().UnixNano(), safeFilename)
-		avatarPath := filepath.Join(staticDir, avatarFilename)
-
-		// Create destination file
-		dst, err := os.Create(avatarPath)
-		if err != nil {
-			log.Printf("Error creating file: %v\n", err)
-			utils.SendJSONError(w, "Failed to save avatar", http.StatusInternalServerError)
-			return
-		}
-		defer dst.Close()
-
-		// Optionally check MIME type (optional and basic)
-		buf := make([]byte, 512)
-		_, err = file.Read(buf)
-		if err != nil {
-			utils.SendJSONError(w, "Error reading avatar data", http.StatusBadRequest)
-			return
-		}
-		filetype := http.DetectContentType(buf)
-		if filetype != "image/jpeg" && filetype != "image/png" && filetype != "image/gif" {
-			utils.SendJSONError(w, "Unsupported image format (use JPG, PNG, or GIF)", http.StatusBadRequest)
-			return
-		}
-
-		// Reset file pointer before copying
-		file.Seek(0, io.SeekStart)
-
-		// Save the file
-		_, err = io.Copy(dst, file)
-		if err != nil {
-			log.Printf("Error saving avatar: %v\n", err)
-			utils.SendJSONError(w, "Error saving avatar", http.StatusInternalServerError)
-			return
-		}
-
-		avatarURL = "/" + avatarPath
-		log.Printf("Avatar uploaded successfully: %s\n", avatarURL)
-	}
-
-	// Hash password
-<<<<<<< HEAD
-	hashedPassword, err := utils.HashPassword(request.Password)
->>>>>>> 6b85c40 (backend connection)
-=======
-	hashedPassword, err := utils.HashPassword(password)
->>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	if err != nil {
 		utils.SendJSONError(w, "Error hashing password", http.StatusInternalServerError)
 		return
 	}
 
 	// Save user to DB
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-	err = sqlite.CreateUser(db, username, email, hashedPassword, avatarURL)
-=======
-	err = sqlite.CreateUser(db, request.Username, request.Email, hashedPassword)
->>>>>>> 6b85c40 (backend connection)
-=======
-	err = sqlite.CreateUser(db, username, email, hashedPassword, avatarURL)
->>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
-=======
 	err = sqlite.CreateUser(db, sanitizedUsername, sanitizedEmail, hashedPassword, avatarURL)
->>>>>>> c8b9449 (security: Implement comprehensive SQL injection prevention measures)
 	if err != nil {
 		if sqlite.IsUniqueConstraintError(err) {
 			utils.SendJSONError(w, "Username or email already exists", http.StatusConflict)
@@ -298,19 +175,10 @@ func LoginUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Invalid credentials format", http.StatusBadRequest)
 		return
 	}
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	if credentials.Password == "" {
 		utils.SendJSONError(w, "Password cannot be empty", http.StatusBadRequest)
 		return
 	}
-<<<<<<< HEAD
-=======
->>>>>>> 6b85c40 (backend connection)
-=======
->>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 
 	// Check if either email or username is provided
 	if credentials.Email == "" && credentials.Username == "" {
@@ -370,18 +238,7 @@ func LoginUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-<<<<<<< HEAD
-<<<<<<< HEAD
 
-=======
-	if credentials.Password == "" {
-		utils.SendJSONError(w, "Password cannot be empty", http.StatusBadRequest)
-		return
-	}
->>>>>>> 6b85c40 (backend connection)
-=======
-
->>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 	// Validate password
 	if !utils.CheckPasswordHash(credentials.Password, user.PasswordHash) {
 		utils.SendJSONError(w, "Invalid credentials", http.StatusUnauthorized)
@@ -423,15 +280,7 @@ func GetUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	}
 
 	userID, err := utils.GetUserIDFromSession(db, r)
-<<<<<<< HEAD
-<<<<<<< HEAD
 	// log.Printf("errr: %v\n", err)
-=======
-	log.Printf("errr: %v\n", err)
->>>>>>> 922ae3a (chore: add log to print out errors. fix the image upload feature , increase size of auth data to 10 mb)
-=======
-	// log.Printf("errr: %v\n", err)
->>>>>>> baeb31b (chore: comment out the log error)
 
 	if err != nil || userID == "" {
 		utils.SendJSONError(w, "Unauthorized", http.StatusUnauthorized)
@@ -482,10 +331,6 @@ func LogoutUser(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 
 	utils.SendJSONResponse(w, map[string]string{"message": "Logged out"}, http.StatusOK)
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
 
 func RequireAuth(db *sql.DB, w http.ResponseWriter, r *http.Request) (string, bool) {
 	userID, err := utils.GetUserIDFromSession(db, r)
@@ -497,13 +342,6 @@ func RequireAuth(db *sql.DB, w http.ResponseWriter, r *http.Request) (string, bo
 	}
 	return userID, true
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 6b85c40 (backend connection)
-=======
->>>>>>> ae144ab (chore: transact dummy data to the likes table on post_id raw for likes functionality development.)
-=======
 
 func GetOwner(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	userId := r.URL.Query().Get("user_id")
@@ -521,4 +359,3 @@ func GetOwner(db *sql.DB, w http.ResponseWriter, r *http.Request) {
 	}
 	utils.SendJSONResponse(w, user, http.StatusOK)
 }
->>>>>>> eee8992 (get owner of post or comment by owner id)
