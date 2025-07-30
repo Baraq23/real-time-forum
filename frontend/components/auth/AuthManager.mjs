@@ -78,16 +78,17 @@ export class AuthManager {
 
     /**
      * Logout current user
+     * @param {boolean} skipCallback - Whether to skip the auth state change callback
      * @returns {Promise<boolean>} - Logout success status
      */
-    async logout() {
+    async logout(skipCallback = false) {
         try {
             await ApiUtils.post('/api/logout', {}, true);
             this.currentUser = null;
             this.isAuthenticated = false;
 
-            // Trigger authentication state change callback
-            if (this.onAuthStateChange) {
+            // Trigger authentication state change callback only if not skipping
+            if (!skipCallback && this.onAuthStateChange) {
                 this.onAuthStateChange(false);
             }
 
@@ -98,8 +99,8 @@ export class AuthManager {
             this.currentUser = null;
             this.isAuthenticated = false;
 
-            // Trigger authentication state change callback
-            if (this.onAuthStateChange) {
+            // Trigger authentication state change callback only if not skipping
+            if (!skipCallback && this.onAuthStateChange) {
                 this.onAuthStateChange(false);
             }
 

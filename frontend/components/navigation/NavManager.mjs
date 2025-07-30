@@ -127,14 +127,17 @@ export class NavManager {
      * Handle user logout
      */
     async handleLogout() {
-        const success = await this.authManager.logout();
+        // Skip callback since we're going to reload the page
+        const success = await this.authManager.logout(true);
 
         if (success) {
             // Show logout success notification
             this.showNotification('You have been logged out successfully. See you next time!', 'success');
 
-            this.renderUnauthenticatedNav();
-            this.router.navigate('/');
+            // Reload the page to ensure clean state and proper title
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000); // Delay to show logout message
         } else {
             console.error("Logout failed");
             this.showNotification('Logout failed. Please try again.', 'error');
