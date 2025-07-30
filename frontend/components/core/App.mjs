@@ -108,6 +108,47 @@ export class App {
      * Setup the application components
      */
     async setupApp() {
+        // Check authentication status first
+        const isAuthenticated = await this.authManager.checkAuthStatus();
+
+        if (!isAuthenticated) {
+            // User is not authenticated, show login modal immediately
+            this.showLoginRequired();
+            return;
+        }
+
+        // User is authenticated, proceed with normal setup
+        await this.setupAuthenticatedApp();
+    }
+
+    /**
+     * Show login required modal and prevent access to content
+     */
+    showLoginRequired() {
+        // Hide main content
+        this.hideMainContent();
+
+        // Show login modal with message that login is required
+        this.authModal.showLoginModal(true); // true indicates login is required
+
+        // Listen for authentication state changes
+        this.authManager.onAuthStateChange = (isAuthenticated) => {
+            if (isAuthenticated) {
+                this.setupAuthenticatedApp();
+            } else {
+                // User logged out, show login required again
+                this.showLoginRequired();
+            }
+        };
+    }
+
+    /**
+     * Setup the application for authenticated users
+     */
+    async setupAuthenticatedApp() {
+        // Show main content
+        this.showMainContent();
+
         // Render categories in sidebar
         await this.categoryManager.renderCategories();
 
@@ -115,6 +156,40 @@ export class App {
         await this.navManager.setupAuthButtons();
 
         // Note: Posts and main content will be rendered by the router based on the current route
+    }
+
+    /**
+     * Hide main content when user is not authenticated
+     */
+    hideMainContent() {
+        const mainContent = document.querySelector('.main-content');
+        const leftSidebar = document.querySelector('.left-sidebar');
+        const rightSidebar = document.querySelector('.right-sidebar');
+        const navbar = document.querySelector('.navbar');
+        const container = document.querySelector('.container');
+
+        if (mainContent) mainContent.style.display = 'none';
+        if (leftSidebar) leftSidebar.style.display = 'none';
+        if (rightSidebar) rightSidebar.style.display = 'none';
+        if (navbar) navbar.style.display = 'none';
+        if (container) container.style.display = 'none';
+    }
+
+    /**
+     * Show main content when user is authenticated
+     */
+    showMainContent() {
+        const mainContent = document.querySelector('.main-content');
+        const leftSidebar = document.querySelector('.left-sidebar');
+        const rightSidebar = document.querySelector('.right-sidebar');
+        const navbar = document.querySelector('.navbar');
+        const container = document.querySelector('.container');
+
+        if (mainContent) mainContent.style.display = '';
+        if (leftSidebar) leftSidebar.style.display = '';
+        if (rightSidebar) rightSidebar.style.display = '';
+        if (navbar) navbar.style.display = '';
+        if (container) container.style.display = '';
     }
 
     /**
