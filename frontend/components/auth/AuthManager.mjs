@@ -8,6 +8,7 @@ export class AuthManager {
     constructor() {
         this.currentUser = null;
         this.isAuthenticated = false;
+        this.onAuthStateChange = null; // Callback for authentication state changes
     }
 
     /**
@@ -36,12 +37,17 @@ export class AuthManager {
     async login(email, password) {
         try {
             const result = await ApiUtils.post('/api/login', { email, password }, true);
-            
+
             // Fetch user data after successful login
             const user = await ApiUtils.get('/api/user', true);
             this.currentUser = user;
             this.isAuthenticated = true;
-            
+
+            // Trigger authentication state change callback
+            if (this.onAuthStateChange) {
+                this.onAuthStateChange(true);
+            }
+
             return { success: true, user };
         } catch (error) {
             return { success: false, error: error.message };
@@ -77,12 +83,24 @@ export class AuthManager {
             await ApiUtils.post('/api/logout', {}, true);
             this.currentUser = null;
             this.isAuthenticated = false;
+
+            // Trigger authentication state change callback
+            if (this.onAuthStateChange) {
+                this.onAuthStateChange(false);
+            }
+
             return true;
         } catch (error) {
             console.error('Logout failed:', error);
             // Even if the API call fails, clear local state for security
             this.currentUser = null;
             this.isAuthenticated = false;
+
+            // Trigger authentication state change callback
+            if (this.onAuthStateChange) {
+                this.onAuthStateChange(false);
+            }
+
             return false;
         }
     }

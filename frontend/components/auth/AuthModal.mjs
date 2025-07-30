@@ -12,6 +12,7 @@ export class AuthModal {
         this.modal = null;
         this.mainContainer = null;
         this.cont = null;
+        this.isLoginRequired = false; // Track if login is required to access the forum
 
         this.init();
     }
@@ -119,6 +120,12 @@ export class AuthModal {
 
             if (result.success) {
                 this.showNotification('Login successful! Welcome back!', 'success');
+
+                // If login was required, re-enable modal close functionality
+                if (this.isLoginRequired) {
+                    this.enableModalClose();
+                }
+
                 this.hideModal();
                 if (this.onAuthSuccess) {
                     this.onAuthSuccess(result.user);
@@ -211,6 +218,12 @@ export class AuthModal {
 
             if (result.success) {
                 this.showNotification('Registration successful! Welcome to the forum! 🎉', 'success');
+
+                // If login was required, re-enable modal close functionality
+                if (this.isLoginRequired) {
+                    this.enableModalClose();
+                }
+
                 this.hideModal();
                 if (this.onAuthSuccess) {
                     this.onAuthSuccess(result.user);
@@ -294,12 +307,20 @@ export class AuthModal {
 
     /**
      * Show the modal with login form
+     * @param {boolean} isRequired - Whether login is required to access the forum
      */
-    showLoginModal() {
+    showLoginModal(isRequired = false) {
+        this.isLoginRequired = isRequired;
         this.mainContainer.classList.add('blur');
         this.modal.classList.remove('hidden');
         document.body.classList.add('modal-open');
         this.switchTab('signin');
+
+        // If login is required, show a message and disable close functionality
+        if (isRequired) {
+            this.showLoginRequiredMessage();
+            this.disableModalClose();
+        }
     }
 
     /**
@@ -411,6 +432,81 @@ export class AuthModal {
             // Fallback to browser alert if notification manager is not available
             alert(message);
         }
+    }
+
+    /**
+     * Show login required message
+     */
+    showLoginRequiredMessage() {
+        // Add a message to the modal indicating login is required
+        const modalContent = this.modal.querySelector('.modal-content');
+        let loginRequiredMsg = modalContent.querySelector('.login-required-message');
+
+        if (!loginRequiredMsg) {
+            loginRequiredMsg = document.createElement('div');
+            loginRequiredMsg.className = 'login-required-message';
+            loginRequiredMsg.innerHTML = `
+                <div style="background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 16px; margin-bottom: 20px; text-align: center;">
+                    <h4 style="margin: 0 0 8px 0; color: #495057;">🔒 Login Required</h4>
+                    <p style="margin: 0; color: #6c757d; font-size: 14px;">
+                        You must be logged in to access the forum. Please sign in or create an account to continue.
+                    </p>
+                </div>
+            `;
+            modalContent.insertBefore(loginRequiredMsg, modalContent.firstChild);
+        }
+    }
+
+    /**
+     * Disable modal close functionality when login is required
+     */
+    disableModalClose() {
+        // Remove close button or disable it
+        const closeButton = this.modal.querySelector('.close-modal');
+        if (closeButton) {
+            closeButton.style.display = 'none';
+        }
+
+        // Disable clicking outside to close
+        this.modal.onclick = (e) => {
+            e.stopPropagation();
+        };
+
+        // Disable ESC key to close
+        document.addEventListener('keydown', this.preventEscClose.bind(this));
+    }
+
+    /**
+     * Prevent ESC key from closing modal when login is required
+     */
+    preventEscClose(e) {
+        if (e.key === 'Escape' && this.isLoginRequired) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    }
+
+    /**
+     * Re-enable modal close functionality after successful login
+     */
+    enableModalClose() {
+        this.isLoginRequired = false;
+
+        // Show close button again
+        const closeButton = this.modal.querySelector('.close-modal');
+        if (closeButton) {
+            closeButton.style.display = 'block';
+        }
+
+        // Remove login required message
+        const loginRequiredMsg = this.modal.querySelector('.login-required-message');
+        if (loginRequiredMsg) {
+            loginRequiredMsg.remove();
+        }
+
+        // Re-enable normal modal behavior
+        this.modal.onclick = null;
+        document.removeEventListener('keydown', this.preventEscClose.bind(this));
     }
 
     /**

@@ -71,7 +71,7 @@ func GetUserIDFromSession(db *sql.DB, r *http.Request) (string, error) {
 
 // validateSession validates the session
 func validateSession(db *sql.DB, sessionID string) (bool, error) {
-	var userID int
+	var userID string
 	var createdAt time.Time
 
 	err := db.QueryRow(`
@@ -86,7 +86,7 @@ func validateSession(db *sql.DB, sessionID string) (bool, error) {
 		return false, nil
 	}
 
-	return userID > 0, nil
+	return userID != "", nil
 }
 
 // getUserIDFromSession retrieves the user ID from the session

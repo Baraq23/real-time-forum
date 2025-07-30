@@ -9,7 +9,8 @@ export class Router {
         this.currentRoute = null;
         this.currentParams = {};
         this.currentQuery = {};
-        
+        this.isInitialized = false;
+
         this.init();
     }
 
@@ -19,14 +20,23 @@ export class Router {
     init() {
         // Setup route definitions
         this.setupRoutes();
-        
+
         // Listen for browser navigation events
         window.addEventListener('popstate', (event) => {
             this.handlePopState(event);
         });
-        
-        // Handle initial page load
-        this.handleInitialRoute();
+
+        // Don't handle initial route yet - wait for authentication check
+        this.isInitialized = true;
+    }
+
+    /**
+     * Start router after authentication is verified
+     */
+    start() {
+        if (this.isInitialized) {
+            this.handleInitialRoute();
+        }
     }
 
     /**
@@ -38,26 +48,26 @@ export class Router {
             name: 'home',
             component: 'HomeView',
             title: 'Forum - Home',
-            requiresAuth: false
+            requiresAuth: true  // Changed to require authentication
         };
 
         this.routes.set('/', homeRoute);
         this.routes.set('/home', homeRoute);
-        
+
         this.routes.set('/profile', {
             name: 'profile',
             component: 'ProfileView',
             title: 'Forum - Profile',
             requiresAuth: true
         });
-        
+
         this.routes.set('/trending', {
             name: 'trending',
             component: 'TrendingView',
             title: 'Forum - Trending',
-            requiresAuth: false
+            requiresAuth: true  // Changed to require authentication
         });
-        
+
         this.routes.set('/myposts', {
             name: 'myposts',
             component: 'MyPostsView',
@@ -71,19 +81,19 @@ export class Router {
             title: 'Forum - Liked Posts',
             requiresAuth: true
         });
-        
+
         this.routes.set('/post/:id', {
             name: 'post-detail',
             component: 'PostDetailView',
             title: 'Forum - Post',
-            requiresAuth: false
+            requiresAuth: true  // Changed to require authentication
         });
-        
+
         this.routes.set('/category/:id', {
             name: 'category',
             component: 'CategoryView',
             title: 'Forum - Category',
-            requiresAuth: false
+            requiresAuth: true  // Changed to require authentication
         });
     }
 
@@ -235,8 +245,10 @@ export class Router {
             console.log('Router: Found route:', route.name, 'Component:', route.component);
 
             // Check authentication requirements
-            if (route.requiresAuth && !this.checkAuth()) {
-                this.navigate('/', true);
+            if (route.requiresAuth && !await this.checkAuth()) {
+                // User is not authenticated, set appropriate title and trigger login required flow
+                document.title = 'Forum - Login Required';
+                this.app.showLoginRequired();
                 return;
             }
 
@@ -328,7 +340,7 @@ export class Router {
 
     /**
      * Check if user is authenticated
-     * @returns {boolean} - Authentication status
+     * @returns {Promise<boolean>} - Authentication status
      */
     async checkAuth() {
         try {
