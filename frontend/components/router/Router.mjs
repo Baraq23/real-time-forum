@@ -9,7 +9,8 @@ export class Router {
         this.currentRoute = null;
         this.currentParams = {};
         this.currentQuery = {};
-        
+        this.isInitialized = false;
+
         this.init();
     }
 
@@ -19,14 +20,23 @@ export class Router {
     init() {
         // Setup route definitions
         this.setupRoutes();
-        
+
         // Listen for browser navigation events
         window.addEventListener('popstate', (event) => {
             this.handlePopState(event);
         });
-        
-        // Handle initial page load
-        this.handleInitialRoute();
+
+        // Don't handle initial route yet - wait for authentication check
+        this.isInitialized = true;
+    }
+
+    /**
+     * Start router after authentication is verified
+     */
+    start() {
+        if (this.isInitialized) {
+            this.handleInitialRoute();
+        }
     }
 
     /**
@@ -236,7 +246,8 @@ export class Router {
 
             // Check authentication requirements
             if (route.requiresAuth && !await this.checkAuth()) {
-                // User is not authenticated, trigger login required flow
+                // User is not authenticated, set appropriate title and trigger login required flow
+                document.title = 'Forum - Login Required';
                 this.app.showLoginRequired();
                 return;
             }

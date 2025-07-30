@@ -125,6 +125,9 @@ export class App {
      * Show login required modal and prevent access to content
      */
     showLoginRequired() {
+        // Set appropriate page title
+        document.title = 'Forum - Login Required';
+
         // Hide main content
         this.hideMainContent();
 
@@ -146,8 +149,16 @@ export class App {
      * Setup the application for authenticated users
      */
     async setupAuthenticatedApp() {
+        // Set default title for authenticated users
+        document.title = 'Forum - Home';
+
         // Show main content
         this.showMainContent();
+
+        // Start the router now that user is authenticated
+        if (this.router) {
+            this.router.start();
+        }
 
         // Render categories in sidebar
         await this.categoryManager.renderCategories();
