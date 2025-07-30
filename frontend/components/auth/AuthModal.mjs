@@ -116,20 +116,17 @@ export class AuthModal {
         }
 
         try {
-            const result = await this.authManager.login(email, password);
+            // Skip callback since we're going to reload the page
+            const result = await this.authManager.login(email, password, true);
 
             if (result.success) {
                 this.showNotification('Login successful! Welcome back!', 'success');
 
-                // If login was required, re-enable modal close functionality
-                if (this.isLoginRequired) {
-                    this.enableModalClose();
-                }
-
-                this.hideModal();
-                if (this.onAuthSuccess) {
-                    this.onAuthSuccess(result.user);
-                }
+                // Reload the page immediately to properly initialize authenticated state
+                // This ensures a clean state and proper initialization
+                setTimeout(() => {
+                    window.location.reload();
+                }, 500); // Short delay to show success message
             } else {
                 // Show specific error message
                 this.showNotification('Invalid email or password. Please check your credentials and try again.', 'error');
@@ -214,20 +211,17 @@ export class AuthModal {
         }
 
         try {
-            const result = await this.authManager.register(submitFormData);
+            // Skip callback since we're going to reload the page
+            const result = await this.authManager.register(submitFormData, true);
 
             if (result.success) {
                 this.showNotification('Registration successful! Welcome to the forum! 🎉', 'success');
 
-                // If login was required, re-enable modal close functionality
-                if (this.isLoginRequired) {
-                    this.enableModalClose();
-                }
-
-                this.hideModal();
-                if (this.onAuthSuccess) {
-                    this.onAuthSuccess(result.user);
-                }
+                // Reload the page immediately to properly initialize authenticated state
+                // This ensures a clean state and proper initialization
+                setTimeout(() => {
+                    window.location.reload();
+                }, 500); // Short delay to show success message
             } else {
                 // Provide specific error messages based on the error type
                 let errorMessage = result.error;

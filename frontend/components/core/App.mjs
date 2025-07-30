@@ -108,6 +108,9 @@ export class App {
      * Setup the application components
      */
     async setupApp() {
+        // Set initial title to prevent 404 title from showing
+        document.title = 'Forum - Loading...';
+
         // Check authentication status first
         const isAuthenticated = await this.authManager.checkAuthStatus();
 
