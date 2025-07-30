@@ -32,9 +32,10 @@ export class AuthManager {
      * Login user with email and password
      * @param {string} email - User email
      * @param {string} password - User password
+     * @param {boolean} skipCallback - Whether to skip the auth state change callback
      * @returns {Promise<Object>} - Login result
      */
-    async login(email, password) {
+    async login(email, password, skipCallback = false) {
         try {
             const result = await ApiUtils.post('/api/login', { email, password }, true);
 
@@ -43,8 +44,8 @@ export class AuthManager {
             this.currentUser = user;
             this.isAuthenticated = true;
 
-            // Trigger authentication state change callback
-            if (this.onAuthStateChange) {
+            // Trigger authentication state change callback only if not skipping
+            if (!skipCallback && this.onAuthStateChange) {
                 this.onAuthStateChange(true);
             }
 
@@ -57,17 +58,18 @@ export class AuthManager {
     /**
      * Register new user
      * @param {FormData} formData - Registration form data
+     * @param {boolean} skipCallback - Whether to skip the auth state change callback
      * @returns {Promise<Object>} - Registration result
      */
-    async register(formData) {
+    async register(formData, skipCallback = false) {
         try {
             await ApiUtils.post('/api/register', formData, true, true);
-            
+
             // Auto-login after registration
             const email = formData.get('email');
             const password = formData.get('password');
-            
-            const loginResult = await this.login(email, password);
+
+            const loginResult = await this.login(email, password, skipCallback);
             return loginResult;
         } catch (error) {
             return { success: false, error: error.message };
